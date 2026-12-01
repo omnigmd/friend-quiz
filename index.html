@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Well Do You Know Your Friend?</title>
-<meta name="description" content="Make a 1,000-question friendship quiz about yourself, send it to a friend, and find out how close you really are.">
+<meta name="description" content="Make a friendship quiz set from 1,000 questions, publish it, and chat live while your friends play.">
 <meta name="theme-color" content="#ff4f9a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 35S6 27 6 16.5A7.5 7.5 0 0 1 20 12a7.5 7.5 0 0 1 14 4.5C34 27 20 35 20 35z' fill='%23ff4f9a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +226,142 @@ summary{cursor:pointer;font-weight:900;min-height:48px;display:flex;align-items:
 .toast.on{opacity:1;transform:translate(-50%,0)}
 footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size:14px;padding:10px 16px 30px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---- v3: sets, accounts, live, chat ---- */
+.top nav{align-items:center}
+.top nav .btn.sm{min-height:40px}
+.acct{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px 0 6px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:800 14px Nunito;cursor:pointer;position:relative}
+.acct:hover{border-color:var(--pink2)}
+.acct img,.acct .av{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--blush2);display:grid;place-items:center;color:var(--deep)}
+.acct .av svg{width:18px;height:18px}
+.menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:var(--sh2);padding:10px;min-width:230px;z-index:40;text-align:left}
+.menu p{margin:4px 8px 10px;font-weight:700;color:var(--soft);font-size:14px}
+.menu button{width:100%;justify-content:flex-start}
+.livechip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--grad);color:#fff;font:900 14px Nunito;cursor:pointer;box-shadow:0 6px 16px rgba(255,79,154,.35)}
+.livechip i,.dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:ping 1.6s infinite}
+.dot{background:var(--pink);display:inline-block}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+@media(max-width:700px){.top{flex-wrap:wrap}.top nav{width:100%;margin-left:0}.navtxt{display:none}}
+.sec{margin:10px 0 40px}
+.sechead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.sechead p{margin:6px 0 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.scard{background:#fff;border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh1);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;animation:in .35s both}
+.scard:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:var(--sh2)}
+.scard .th{position:relative;aspect-ratio:16/9;background:var(--blush);overflow:hidden;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.scard .th img,.th>.tp,.thumbbox img,.thumbbox .tp{width:100%;height:100%;object-fit:cover;display:block}
+.scard .th .badge2{position:absolute;left:10px;top:10px}
+.scard .th .cnt{position:absolute;right:10px;bottom:10px;background:rgba(59,15,38,.78);color:#fff;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px}
+.scard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.scard h3{font-size:19px;cursor:pointer;overflow-wrap:anywhere}
+.scard .by{font-weight:800;color:var(--soft);font-size:14px}
+.scard .ds{color:var(--soft);font-size:14px;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scard .ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.badge2{display:inline-flex;align-items:center;gap:6px;font:900 12px Nunito;padding:4px 10px;border-radius:999px;background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(59,15,38,.12)}
+.badge2.pub{background:var(--grad);color:#fff}
+.badge2.unl{background:#fff;color:var(--deep)}
+.badge2.prv{background:var(--ink);color:#fff}
+.badge2.live{background:#fff;color:var(--rose)}
+.tp{position:relative;width:100%;height:100%}
+.tp svg{position:absolute;inset:0;width:100%;height:100%}
+.tp0{background:linear-gradient(135deg,#ff4f9a,#ffa8cc)}
+.tp1{background:radial-gradient(circle at 20% 30%,#fff 0 7px,transparent 8px) 0 0/34px 34px,linear-gradient(135deg,#ffd2e5,#ffe9f3)}
+.tp2{background:linear-gradient(160deg,#ff7db5,#ff2f86)}
+.tp3{background:repeating-linear-gradient(-45deg,#fff 0 16px,#ffe2ef 16px 32px)}
+.tp4{background:linear-gradient(180deg,#fff,#ffd2e5)}
+.tp5{background:linear-gradient(135deg,#3b0f26,#c21f68)}
+.tp6{background:conic-gradient(#ffb8d6 25%,#fff1f7 0 50%,#ffb8d6 0 75%,#fff1f7 0) 0 0/40px 40px}
+.tp7{background:linear-gradient(115deg,#ff4f9a 0 45%,#ffc2dc 45%)}
+.skel{background:linear-gradient(90deg,var(--blush) 0,#fff 50%,var(--blush) 100%) 0 0/200% 100%;animation:sk 1.2s linear infinite;border-radius:22px;min-height:250px}
+@keyframes sk{to{background-position:-200% 0}}
+.searchrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.searchrow .search{max-width:360px}
+/* editor meta */
+.metacard{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start;margin-bottom:22px}
+@media(max-width:760px){.metacard{grid-template-columns:1fr}}
+.thumbbox{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--blush);cursor:pointer;padding:0;width:100%}
+.thumbbox span{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(255,255,255,.95);color:var(--deep);font:900 13px Nunito;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(59,15,38,.15)}
+.fields{display:grid;gap:12px}
+.fields .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.fields .two{grid-template-columns:1fr}}
+textarea.plain{font-family:Nunito,sans-serif;font-size:16px;min-height:64px;word-break:normal}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--blush);border:2px solid var(--line);border-radius:16px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;font:800 14px Nunito;color:var(--soft);min-height:40px;padding:0 14px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(255,79,154,.2)}
+.seg svg{width:15px;height:15px}
+.savechip{display:inline-flex;align-items:center;gap:8px;font:800 13px Nunito;color:var(--soft);background:var(--blush);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.savechip.ok{color:var(--deep)}
+.savechip.err{background:var(--ink);color:#fff}
+.savechip svg{width:14px;height:14px}
+.spin2{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--pink3);border-top-color:var(--pink);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(59,15,38,.35);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal .note{width:min(640px,100%);max-height:90vh;overflow:auto}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:520px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid button{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:none}
+.pgrid button[aria-pressed=true]{border-color:var(--pink)}
+.upl{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed var(--line2);border-radius:16px;padding:18px;font-weight:800;color:var(--deep);cursor:pointer;background:var(--blush)}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}
+.upl:focus-within{outline:3px solid var(--pink3)}
+/* intro */
+.introthumb{aspect-ratio:16/9;border-radius:18px;overflow:hidden;margin:-6px 0 18px;border:2px solid var(--line)}
+.introthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.toggle{display:flex;align-items:center;gap:12px;background:var(--blush);border-radius:16px;padding:12px 14px;margin:14px 0 6px;cursor:pointer;font-weight:800}
+.toggle input{width:22px;height:22px;accent-color:var(--pink);flex:none}
+.toggle small{display:block;font-weight:700;color:var(--soft)}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:2px dashed var(--line2);border-radius:16px;padding:12px 14px;margin:0 0 16px;font-weight:800}
+/* live + watch */
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--sh1);animation:in .3s both}
+.lrow .avx{width:46px;height:46px;border-radius:16px;background:var(--grad);color:#fff;display:grid;place-items:center;font:700 20px Fredoka}
+.lrow .avx.off{background:var(--blush2);color:var(--deep)}
+.lrow h3{font-size:18px}.lrow p{margin:2px 0 0;color:var(--soft);font-weight:700;font-size:14px}
+@media(max-width:520px){.lrow{grid-template-columns:auto minmax(0,1fr)}.lrow .btn{grid-column:1/-1}}
+.wstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.wstats div{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.wstats b{display:block;font:700 26px Fredoka;color:var(--pink)}
+.wstats span{font-size:13px;color:var(--soft);font-weight:800}
+@media(max-width:520px){.wstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ao.mark{background:#fff;border-color:var(--ink);border-style:dashed}
+.ao .tag{margin-left:auto;font:900 12px Nunito;background:#fff;color:var(--deep);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.ao.right .tag{color:var(--pink)}
+.ao.wrong .tag{background:var(--ink);color:#fff;text-decoration:none}
+.hist{display:grid;gap:8px;margin-top:10px}
+.hist div{background:#fff;border:2px solid var(--line);border-left:7px solid var(--pink);border-radius:14px;padding:10px 14px}
+.hist div.x{border-left-color:var(--ink)}
+.hist p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.waiting{text-align:center;padding:40px 16px;color:var(--soft);font-weight:800}
+/* chat */
+.chatbtn{position:fixed;right:20px;bottom:20px;z-index:65;width:62px;height:62px;border-radius:50%;border:0;background:var(--grad);color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(255,79,154,.45);display:grid;place-items:center;transition:transform .2s}
+.chatbtn:hover{transform:scale(1.06)}
+.chatbtn svg{width:28px;height:28px}
+.chatbtn b{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font:900 12px Nunito;display:grid;place-items:center;border:2px solid #fff}
+.chatbtn b:empty{display:none}
+.chat{position:fixed;right:20px;bottom:94px;z-index:66;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 130px));background:#fff;border:2px solid var(--line);border-radius:26px;box-shadow:0 24px 60px rgba(255,79,154,.28);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:chatin .3s cubic-bezier(.2,.9,.3,1.2)}
+.chat[hidden]{display:none}
+@keyframes chatin{from{opacity:0;transform:scale(.85) translateY(20px)}}
+@media(max-width:560px){.chat{right:12px;left:12px;width:auto;bottom:90px;height:min(70vh,560px)}}
+.chat header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--grad);color:#fff}
+.chat header h3{font-size:18px;flex:1;overflow-wrap:anywhere}
+.chat header small{display:block;font:800 12px Nunito;opacity:.9}
+.chat header button{background:rgba(255,255,255,.22);border:0;color:#fff;width:36px;height:36px;border-radius:12px;cursor:pointer;font-size:20px;line-height:1}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(#fff,#fff7fb)}
+.msg{max-width:80%;padding:9px 13px;border-radius:18px;font-weight:700;font-size:15px;overflow-wrap:anywhere;animation:pop .25s both}
+.msg small{display:block;font-size:11px;font-weight:800;opacity:.7;margin-bottom:2px}
+.msg.me{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:6px}
+.msg.them{align-self:flex-start;background:var(--blush);color:var(--ink);border-bottom-left-radius:6px}
+.msg.sys{align-self:center;background:none;color:var(--soft);font-size:13px;padding:2px}
+.quick{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto}
+.quick button{flex:none;font:800 13px Nunito;border:2px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chat form{display:flex;gap:8px;padding:10px 12px 12px}
+.chat form input{flex:1;padding:11px 14px}
+.chat form button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--grad);color:#fff;cursor:pointer;display:grid;place-items:center}
+.chat form button svg{width:20px;height:20px}
+.toast.act{pointer-events:auto;cursor:pointer}
+.offline{background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;font-weight:800;margin-bottom:16px}
+
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -236,19 +372,25 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
       <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7db5"/><stop offset="1" stop-color="#ff2f86"/></linearGradient></defs><path d="M20 35S5 27 5 16.2A7.6 7.6 0 0 1 20 12a7.6 7.6 0 0 1 15 4.2C35 27 20 35 20 35z" fill="url(#lg)"/><path d="M12 14.5a4.4 4.4 0 0 1 5 .5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/></svg>
       <span>Bestie Quiz</span>
     </button>
-    <nav><button class="lnk" id="navMake">Make a quiz</button><button class="lnk" id="navCode">Enter a code</button></nav>
+    <nav>
+      <button class="livechip" id="liveChip" hidden><i></i><span id="liveN">0</span> live</button>
+      <button class="lnk navtxt" id="navExplore">Explore</button>
+      <button class="lnk" id="navMine">My sets</button>
+      <button class="btn sm" id="navNew"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>New set</button>
+      <span style="position:relative"><button class="acct" id="acct" aria-haspopup="true"><span class="av"><span class="spin2"></span></span><span id="acctTxt">Loading</span></button><div class="menu" id="acctMenu" hidden></div></span>
+    </nav>
   </header>
 
-  <!-- HOME -->
-  <section class="view" id="home">
+  <!-- HOME / EXPLORE -->
+  <section class="view" id="home" hidden>
     <div class="hero">
       <div>
-        <span class="kick"><i></i>1,000 questions to choose from</span>
+        <span class="kick"><i></i>1,000 questions · live chat · public sets</span>
         <h1>How well do you <span class="u">know</span> your friend?</h1>
-        <p class="lead">Pick the questions, choose your real answers, and send your quiz to a friend. They guess, and you both find out how close you really are.</p>
+        <p class="lead">Make a set of questions about you, publish it, and watch live as your friends guess. Chat with them while they play.</p>
         <div class="cta">
-          <button class="btn" id="goCreate"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Make my quiz</button>
-          <button class="btn ghost" id="goCodeJump">I have a code</button>
+          <button class="btn" id="goCreate"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Make a set</button>
+          <button class="btn ghost" id="goExplore">Explore sets</button>
         </div>
       </div>
       <div class="art" aria-hidden="true">
@@ -272,14 +414,10 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
           </g></g>
           <g class="bob2"><g transform="rotate(9 290 200)" filter="url(#ds)">
             <rect x="214" y="86" width="164" height="200" rx="16" fill="url(#pp)" stroke="#ffd2e5" stroke-width="2"/>
-            <text x="296" y="152" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="18" fill="#8c5674">Q 27</text>
-            <g font-family="Nunito,sans-serif" font-weight="800" font-size="13">
-              <rect x="234" y="170" width="124" height="26" rx="13" fill="#fff1f7" stroke="#ffd2e5"/>
-              <rect x="234" y="202" width="124" height="26" rx="13" fill="url(#pk)"/>
-              <circle cx="342" cy="215" r="7" fill="#fff"/><path d="M338.5 215l2.4 2.4 4-4.4" stroke="#ff4f9a" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <rect x="234" y="234" width="124" height="26" rx="13" fill="#fff1f7" stroke="#ffd2e5"/>
-              <rect x="246" y="180" width="58" height="7" rx="3.5" fill="#ffc2dc"/><rect x="246" y="212" width="70" height="7" rx="3.5" fill="#fff" opacity=".85"/><rect x="246" y="244" width="48" height="7" rx="3.5" fill="#ffc2dc"/>
-            </g>
+            <rect x="232" y="104" width="128" height="34" rx="17" fill="url(#pk)"/><rect x="246" y="117" width="70" height="8" rx="4" fill="#fff" opacity=".9"/>
+            <rect x="232" y="148" width="96" height="30" rx="15" fill="#fff1f7" stroke="#ffd2e5"/><rect x="244" y="159" width="56" height="8" rx="4" fill="#ffc2dc"/>
+            <rect x="252" y="188" width="108" height="30" rx="15" fill="url(#pk)"/><rect x="264" y="199" width="62" height="8" rx="4" fill="#fff" opacity=".9"/>
+            <rect x="232" y="228" width="80" height="30" rx="15" fill="#fff1f7" stroke="#ffd2e5"/><rect x="244" y="239" width="44" height="8" rx="4" fill="#ffc2dc"/>
             <rect x="268" y="74" width="60" height="22" rx="4" fill="#ffa8cc" opacity=".6" transform="rotate(-5 298 85)"/>
           </g></g>
           <g class="bob"><path d="M212 318s-38-21.5-38-48.5a20.5 20.5 0 0 1 38-10.9 20.5 20.5 0 0 1 38 10.9c0 27-38 48.5-38 48.5z" fill="url(#pk)" stroke="#fff" stroke-width="6" filter="url(#ds)"/>
@@ -291,35 +429,68 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
     </div>
     <div class="statrow">
       <div class="stat"><b>1,000</b><span>questions</span></div>
-      <div class="stat"><b>7</b><span>categories</span></div>
-      <div class="stat"><b>4</b><span>answers each</span></div>
-      <div class="stat"><b>0</b><span>sign-ups needed</span></div>
+      <div class="stat"><b id="statSets">–</b><span>public sets</span></div>
+      <div class="stat"><b>Live</b><span>chat while they play</span></div>
+      <div class="stat"><b>Auto</b><span>saves as you go</span></div>
+    </div>
+    <div class="sec" id="exploreSec">
+      <div class="sechead">
+        <div><h2>Explore public sets</h2><p>Play sets other people published, or publish your own.</p></div>
+        <div class="searchrow">
+          <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input type="text" id="exSearch" placeholder="Search sets" aria-label="Search public sets"></label>
+          <div class="seg" role="group" aria-label="Sort"><button data-sort="new" aria-pressed="true">Newest</button><button data-sort="top" aria-pressed="false">Most played</button></div>
+        </div>
+      </div>
+      <div class="grid" id="exGrid"></div>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Answer about you</h3><p>Pick as many questions as you want and tap your real answer.</p></div>
-      <div class="step"><div class="n">2</div><h3>Send it</h3><p>Share the link, the QR code, or the quiz code with your friend.</p></div>
-      <div class="step"><div class="n">3</div><h3>See how close you are</h3><p>They guess your answers and get a score, a bestie level and every answer.</p></div>
+      <div class="step"><div class="n">1</div><h3>Make your set</h3><p>Pick questions, tap your real answers, add a title and a thumbnail. It saves by itself.</p></div>
+      <div class="step"><div class="n">2</div><h3>Publish or share</h3><p>Make it public for everyone, or unlisted so only people with your link can play.</p></div>
+      <div class="step"><div class="n">3</div><h3>Watch them play live</h3><p>See every answer as it happens and chat with your friend while they guess.</p></div>
     </div>
     <div class="note" id="codeCard">
       <div class="tape"></div>
       <div class="codecard">
         <div>
-          <h3 style="font-size:24px;margin-bottom:6px">Got a quiz code from a friend?</h3>
+          <h3 style="font-size:22px;margin-bottom:6px">Have an old quiz code?</h3>
           <label class="f" for="codeIn" style="font-weight:700;color:var(--soft)">Paste it here</label>
-          <textarea id="codeIn" placeholder="fq..." style="min-height:64px"></textarea>
+          <textarea id="codeIn" placeholder="fq..." style="min-height:60px"></textarea>
           <p class="err" id="codeErr"></p>
         </div>
         <button class="btn" id="goCode">Take the quiz</button>
       </div>
-      <div class="cats" id="homeCats"></div>
     </div>
   </section>
 
-  <!-- CREATE -->
+  <!-- MY SETS -->
+  <section class="view" id="mine" hidden>
+    <div class="sechead">
+      <div><h2>My sets</h2><p id="mineSub">Your sets save automatically, even if you close the website.</p></div>
+      <button class="btn" id="mineNew"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>New set</button>
+    </div>
+    <div id="guestNote"></div>
+    <div class="grid" id="mineGrid"></div>
+  </section>
+
+  <!-- EDITOR -->
   <section class="view" id="create" hidden>
-    <div class="chead">
-      <div><h2>Build your quiz</h2><p class="hint">Tap your real answer on every question you want in. Unanswered ones are left out.</p></div>
-      <div class="namebox"><label class="f" for="myName">Your name</label><input type="text" id="myName" maxlength="30" placeholder="e.g. Alex" autocomplete="off"></div>
+    <div class="note metacard">
+      <button class="thumbbox" id="thumbBtn" aria-label="Change thumbnail"><span>Change thumbnail</span></button>
+      <div class="fields">
+        <div><label class="f" for="setTitle">Set title</label><input type="text" id="setTitle" maxlength="80" placeholder="e.g. How well do you know Alex?" autocomplete="off"></div>
+        <div><label class="f" for="setDesc">Description <span style="font-weight:700;color:var(--soft)">(optional)</span></label><textarea id="setDesc" class="plain" maxlength="300" placeholder="A little about this set"></textarea></div>
+        <div class="two">
+          <div><label class="f" for="myName">Your name</label><input type="text" id="myName" maxlength="30" placeholder="e.g. Alex" autocomplete="off"></div>
+          <div><span class="f">Who can play</span>
+            <div class="seg" role="group" aria-label="Visibility" id="visSeg">
+              <button data-vis="private">Private</button><button data-vis="unlisted">Link only</button><button data-vis="public">Public</button>
+            </div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+          <label class="opt"><input type="checkbox" id="shuffleOpt"> Shuffle question order for players</label>
+          <span class="savechip" id="saveChip">Saved</span>
+        </div>
+      </div>
     </div>
     <div class="bar">
       <div class="barrow">
@@ -327,7 +498,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
         <div class="act">
           <button class="btn ghost sm" id="rand">Random 25</button>
           <button class="btn ghost sm" id="clearAll">Clear all</button>
-          <button class="btn sm" id="make" disabled>Make my quiz</button>
+          <button class="btn sm" id="make" disabled>Publish &amp; share</button>
         </div>
       </div>
       <div class="meter"><i id="progI" style="width:0"></i></div>
@@ -356,27 +527,9 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
     <div class="note ticket">
       <div class="tape"></div>
       <svg class="badge" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#fff1f7"/><path d="M42 66S20 53.5 20 37.8A11.4 11.4 0 0 1 42 31a11.4 11.4 0 0 1 22 6.8C64 53.5 42 66 42 66z" fill="url(#lg)"/><path d="M34 42l6 6 11-12" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2 id="shTitle">Your quiz is ready!</h2>
-      <p class="hint" style="font-size:17px">Send it to your friend any way you like.</p>
-      <div class="sharegrid">
-        <div>
-          <label class="f" for="codeOut">Quiz code</label>
-          <textarea id="codeOut" readonly></textarea>
-          <div class="row">
-            <button class="btn sm" id="copyLink">Copy link</button>
-            <button class="btn ghost sm" id="copyCode">Copy code</button>
-          </div>
-          <p class="hint">Your friend can open the link, scan the QR code, or paste the code under "Got a quiz code?".</p>
-        </div>
-        <div class="qr" id="qr"><p>Making QR code…</p></div>
-      </div>
-      <hr class="sep">
-      <h3 style="font-size:22px">Friend right next to you?</h3>
-      <p class="hint" style="margin-bottom:6px">Hand them your phone or computer and let them play here.</p>
-      <div class="row" style="justify-content:center">
-        <button class="btn" id="playHere">Let my friend play now</button>
-        <button class="btn ghost" id="backEdit">Change my answers</button>
-      </div>
+      <h2 id="shTitle">Your set is ready!</h2>
+      <p class="hint" id="shSub" style="font-size:17px"></p>
+      <div id="shBody"></div>
     </div>
   </section>
 
@@ -384,12 +537,15 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
   <section class="view" id="intro" hidden>
     <div class="stage note" style="padding:clamp(22px,4vw,36px)">
       <div class="tape"></div>
+      <div class="introthumb" id="inThumb"></div>
       <span class="kick"><i></i><span id="inCount"></span></span>
       <h2 id="inTitle"></h2>
       <p class="hint" id="inSub" style="font-size:17px;margin:12px 0 6px"></p>
       <div class="cats" id="inCats" style="margin-bottom:20px"></div>
+      <div id="inResume"></div>
       <label class="f" for="frName">Your name</label>
       <input type="text" id="frName" maxlength="30" placeholder="e.g. Sam" autocomplete="off">
+      <label class="toggle" id="liveOptBox"><input type="checkbox" id="liveOpt" checked><span><span id="liveOptTxt">Play live and chat</span><small>They'll see your answers as you go and can chat with you.</small></span></label>
       <p class="err" id="frErr"></p>
       <button class="btn wide" id="startQ">Start the quiz</button>
     </div>
@@ -401,7 +557,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
       <div class="qtop"><span id="qPos"></span><span>·</span><span id="qScore"></span><span class="streak" id="streak"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18c-3.6 0-6-2.4-6-5.6 0-3.4 3-5 3.6-8.4 2 1.2 3 3 3 4.6 1-.6 1.6-1.8 1.8-3C14.6 7.4 16 9.8 16 12.4 16 15.6 13.6 18 10 18z" fill="currentColor"/></svg><span id="stk">0</span></span></div>
       <div class="hearts" id="hearts"></div>
       <div id="qBox"></div>
-      <p class="keys">Tip: press 1 to 4 to answer, Enter for next.</p>
+      <p class="keys">Tip: press 1 to 4 to answer, Enter for next. Your progress saves automatically.</p>
     </div>
   </section>
 
@@ -409,15 +565,47 @@ footer{position:relative;z-index:1;text-align:center;color:var(--soft);font-size
   <section class="view" id="result" hidden>
     <div class="stage res" id="resBox"></div>
   </section>
+
+  <!-- LIVE LIST -->
+  <section class="view" id="live" hidden>
+    <div class="sechead"><div><h2>Live players</h2><p>People playing your sets. Tap one to watch and chat.</p></div></div>
+    <div style="display:grid;gap:12px" id="liveList"></div>
+  </section>
+
+  <!-- WATCH -->
+  <section class="view" id="watch" hidden>
+    <div class="stage" id="watchBox"></div>
+  </section>
 </div>
-<footer>Made with love · your answers never leave your quiz code</footer>
+<footer>Made with love · Bestie Quiz</footer>
+
+<button class="chatbtn" id="chatBtn" hidden aria-label="Open chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="currentColor"/></svg><b id="chatBadge"></b></button>
+<section class="chat" id="chat" hidden aria-label="Chat">
+  <header><div style="flex:1;min-width:0"><h3 id="chatTitle">Chat</h3><small id="chatSub">Live</small></div><button id="chatClose" aria-label="Close chat">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form id="chatForm"><input type="text" id="chatIn" maxlength="500" placeholder="Send a message" autocomplete="off" aria-label="Message"><button aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10l14-7-5 15-2.5-6z" fill="currentColor"/></svg></button></form>
+</section>
+
+<div class="modal" id="thumbModal" hidden>
+  <div class="note">
+    <div class="tape"></div>
+    <h3 style="font-size:24px">Pick a thumbnail</h3>
+    <p class="hint">Choose a design or upload your own picture.</p>
+    <div class="pgrid" id="pgrid"></div>
+    <label class="upl"><input type="file" id="thumbFile" accept="image/*"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 14V4M6 8l4-4 4 4M4 16h12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Upload a picture</label>
+    <p class="err" id="thumbErr"></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="thumbDone">Done</button></div>
+  </div>
+</div>
+
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-/* ================= QUESTIONS (1,000) ================= */
 const BASE=[
 ["What's my favorite food?","Pizza","Tacos","Sushi","Burgers"],
 ["What's my favorite color?","Blue","Red","Green","Black"],
@@ -956,192 +1144,457 @@ const icon=(c,s=18)=>`<svg viewBox="0 0 20 20" width="${s}" height="${s}" aria-h
 
 /* ================= helpers ================= */
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n.toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let toastT;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);window.scrollTo({top:0,behavior:'instant'})}
+const ago=t=>{const s=Math.max(0,(Date.now()-Date.parse(t))/1000);if(s<45)return 'just now';if(s<3600)return Math.round(s/60)+'m ago';if(s<86400)return Math.round(s/3600)+'h ago';return Math.round(s/86400)+'d ago'};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let toastT,toastFn=null;
+function toast(m,fn){const t=$('#toast');t.textContent=m;toastFn=fn||null;t.classList.toggle('act',!!fn);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove('on');toastFn=null},fn?6000:2600)}
+$('#toast').addEventListener('click',()=>{if(toastFn){const f=toastFn;toastFn=null;$('#toast').classList.remove('on');f()}});
+let view='home';
+function show(id){
+  view=id;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);
+  if(!['take','result','watch'].includes(id))chatStop();
+  $('#acctMenu').hidden=true;window.scrollTo({top:0,behavior:'instant'});
+}
+const heartPath='M10 18s-8-4.6-8-10.2A4.4 4.4 0 0 1 10 5.4a4.4 4.4 0 0 1 8 2.4C18 13.4 10 18 10 18z';
+{const f=$('#floaters');if(!reduce){let h='';for(let i=0;i<16;i++){const s=14+Math.random()*26,l=Math.random()*100,d=12+Math.random()*14,dl=-Math.random()*26,c=['#ffc2dc','#ffa8cc','#ffd2e5','#ff86bd'][i%4];h+=`<svg viewBox="0 0 20 20" style="left:${l}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${dl}s"><path d="${heartPath}" fill="${c}"/></svg>`}f.innerHTML=h}}
 
-/* floating hearts */
-{const f=$('#floaters');if(!reduce){let h='';for(let i=0;i<16;i++){const s=14+Math.random()*26,l=Math.random()*100,d=12+Math.random()*14,dl=-Math.random()*26,c=['#ffc2dc','#ffa8cc','#ffd2e5','#ff86bd'][i%4];h+=`<svg viewBox="0 0 20 20" style="left:${l}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${dl}s"><path d="M10 18s-8-4.6-8-10.2A4.4 4.4 0 0 1 10 5.4a4.4 4.4 0 0 1 8 2.4C18 13.4 10 18 10 18z" fill="${c}"/></svg>`}f.innerHTML=h}}
+/* thumbnails */
+const PRESETS=8;
+const okImg=t=>typeof t==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t);
+function thumbHTML(t){
+  if(okImg(t))return `<img src="${t}" alt="" loading="lazy">`;
+  let k=0;const m=/^p:(\d)$/.exec(t||'');if(m)k=+m[1]%PRESETS;
+  const fill=k===5?'rgba(255,255,255,.9)':'rgba(255,255,255,.75)';
+  return `<div class="tp tp${k}"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="${fill}"><path transform="translate(62 22) scale(1.8)" d="${heartPath}"/><path transform="translate(22 52) scale(.8) rotate(-15)" d="${heartPath}" opacity=".7"/><path transform="translate(122 14) scale(.9) rotate(18)" d="${heartPath}" opacity=".7"/><circle cx="135" cy="70" r="4" opacity=".7"/><circle cx="30" cy="20" r="3" opacity=".7"/></g></svg></div>`;
+}
 
-/* ================= draft ================= */
-const KEY='friendquiz-draft-v2';
-let draft={name:'',ans:Array(N).fill(-1),ed:{},shuffle:true};
-try{
-  const d=JSON.parse(localStorage.getItem(KEY));
-  if(d&&Array.isArray(d.ans)){draft={...draft,...d};if(draft.ans.length<N)draft.ans=draft.ans.concat(Array(N-draft.ans.length).fill(-1))}
-  else{const o=JSON.parse(localStorage.getItem('friendquiz-draft-v1'));if(o&&Array.isArray(o.ans)){o.ans.forEach((a,i)=>draft.ans[i]=a);draft.name=o.name||'';draft.ed=o.ed||{}}}
-}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(draft))}catch(e){}};
-const qOf=i=>draft.ed[i]||Q[i].q;
+/* ================= supabase + auth ================= */
+const SB_URL='https://vpvyizclngppplzwiexq.supabase.co',SB_KEY='sb_publishable_6fEHZNizVhLR0v7wcOmUqA_QHnyA040';
+const SITE=location.origin+location.pathname;
+let sb=null,me=null,online=false;
+try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){console.warn('supabase unavailable',e)}
+const isGuest=()=>!me||me.is_anonymous;
+const ghName=()=>me?.user_metadata?.user_name||me?.user_metadata?.preferred_username||me?.user_metadata?.name||'';
+const ghIcon='<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+function renderAcct(){
+  const b=$('#acct'),m=$('#acctMenu');
+  if(!online){b.innerHTML=`<span class="av">!</span><span>Offline</span>`;m.innerHTML=`<p>Can't reach the server right now. Your sets still save on this device.</p><button class="btn ghost sm" id="retryBtn">Try again</button>`;return}
+  if(isGuest()){
+    b.innerHTML=`<span class="av">${ghIcon}</span><span>Sign in</span>`;
+    m.innerHTML=`<p>You're playing as a guest. Your sets are saved on this device. Sign in with GitHub to keep them on every device.</p><button class="btn sm" id="signInBtn">${ghIcon}Sign in with GitHub</button>`;
+  }else{
+    const av=me.user_metadata?.avatar_url;
+    b.innerHTML=(av&&/^https:\/\//.test(av)?`<img src="${esc(av)}" alt="">`:`<span class="av">${ghIcon}</span>`)+`<span>${esc(ghName()||'Account')}</span>`;
+    m.innerHTML=`<p>Signed in with GitHub as <b>${esc(ghName())}</b>. Your sets follow you to every device.</p><button class="btn ghost sm" id="signOutBtn">Sign out</button>`;
+  }
+}
+$('#acct').addEventListener('click',e=>{e.stopPropagation();$('#acctMenu').hidden=!$('#acctMenu').hidden});
+document.addEventListener('click',e=>{if(!e.target.closest('#acctMenu')&&!e.target.closest('#acct'))$('#acctMenu').hidden=true});
+$('#acctMenu').addEventListener('click',async e=>{
+  if(e.target.closest('#signInBtn'))signIn();
+  if(e.target.closest('#signOutBtn')){await flush();await sb.auth.signOut();me=null;await initAuth(true);toast('Signed out');route()}
+  if(e.target.closest('#retryBtn')){await initAuth(true);route()}
+});
+async function signIn(){
+  await flush();
+  const opts={provider:'github',options:{redirectTo:SITE+(location.search||'')}};
+  LS.set('bq-return',{v:view,id:cur?.id||null});
+  try{if(me&&isGuest()){const r=await sb.auth.linkIdentity(opts);if(!r.error)return}}catch(e){}
+  await sb.auth.signInWithOAuth(opts);
+}
+let authInit=false;
+async function initAuth(force){
+  if(!sb){online=false;renderAcct();return}
+  try{
+    const h=location.hash;
+    if(/error_code=identity_already_exists|identity_already_exists/.test(h)||/identity_already_exists/.test(location.search)){
+      history.replaceState(null,'',SITE+location.search.replace(/[?&]error.*$/,''));
+      await sb.auth.signInWithOAuth({provider:'github',options:{redirectTo:SITE}});return;
+    }
+    let {data:{session}}=await sb.auth.getSession();
+    if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
+    me=session.user;online=true;
+  }catch(e){console.warn(e);online=false}
+  renderAcct();
+  if(!authInit&&sb){authInit=true;sb.auth.onAuthStateChange((ev,s)=>{if(s&&s.user){const ch=!me||me.id!==s.user.id;me=s.user;online=true;renderAcct();if(ch){setTimeout(()=>{startOwnerLive();if(view==='mine')openMine()},0)}}})}
+  if(online)startOwnerLive();
+}
+
+/* ================= sets data ================= */
+const COLS='id,owner,owner_name,title,description,thumb,visibility,answers,edits,shuffle,q_count,plays,created_at,updated_at';
+const LIST_COLS='id,owner,owner_name,title,description,thumb,visibility,q_count,plays,updated_at';
+async function q(p){const {data,error}=await p;if(error)throw error;return data}
+const ansStr=a=>a.map(x=>x<0?'.':x).join('').replace(/\.+$/,'');
+function fromRow(r){
+  const ans=Array(N).fill(-1);String(r.answers||'').split('').forEach((c,i)=>{if(i<N&&/[0-3]/.test(c))ans[i]=+c});
+  const ed={};if(r.edits&&typeof r.edits==='object')for(const k in r.edits){const v=r.edits[k];if(Array.isArray(v)&&v.length===5&&+k<N)ed[k]=v.map(x=>String(x).slice(0,140))}
+  return {id:r.id,owner:r.owner,title:r.title||'',description:r.description||'',thumb:r.thumb||'p:0',visibility:r.visibility||'private',ans,ed,shuffle:r.shuffle!==false,owner_name:r.owner_name||'',plays:r.plays||0,_t:Date.parse(r.updated_at)||0,_synced:Date.parse(r.updated_at)||0};
+}
+function toRow(c,fields){
+  const r={updated_at:new Date().toISOString()};
+  for(const f of fields){
+    if(f==='answers'){r.answers=ansStr(c.ans);r.q_count=c.ans.filter(a=>a>=0).length}
+    else if(f==='edits'){const e={};for(const k in c.ed)if(c.ans[k]>=0)e[k]=c.ed[k];r.edits=e}
+    else r[f]=c[f];
+  }
+  if(fields.includes('answers')&&!fields.includes('edits')){const e={};for(const k in c.ed)if(c.ans[k]>=0)e[k]=c.ed[k];r.edits=e}
+  return r;
+}
+const ALLF=['title','description','thumb','visibility','owner_name','shuffle','answers','edits'];
+
+/* ================= editor (autosave) ================= */
+let cur=null,dirty=new Set(),saveT=null,saving=false;
 const editing=new Set();
-let cat=-1,filter='all',term='',page=0,spot=null,ignoreHash='',quiz=null,run=null;
+let cat=-1,filter='all',term='',page=0,spot=null;
 const PER=30;
-
-/* ================= encode / decode ================= */
-const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
-const unhex=s=>{const o=new Uint8Array(s.length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(s.substr(i*2,2),16);return o};
-async function pack(obj){
-  let b=new TextEncoder().encode(JSON.stringify(obj)),p='j';
-  if(window.CompressionStream){try{const st=new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'));b=new Uint8Array(await new Response(st).arrayBuffer());p='z'}catch(e){}}
-  return 'fq'+p+hex(b);
+const qOf=i=>cur.ed[i]||Q[i].q;
+function setSave(s){
+  const c=$('#saveChip');c.className='savechip'+(s==='saved'?' ok':s==='error'?' err':'');
+  c.innerHTML=s==='saving'||s==='pending'?'<span class="spin2"></span>Saving…':s==='saved'?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>All changes saved':s==='local'?'Saved on this device':'Offline · saved on this device';
 }
-async function unpack(code){
-  code=String(code).trim().replace(/^.*#/,'').replace(/\s+/g,'').toLowerCase();
-  if(!/^fq[jz][0-9a-f]+$/.test(code)||code.length%2)throw new Error('bad');
-  let b=unhex(code.slice(3));
-  if(code[2]==='z'){const st=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'));b=new Uint8Array(await new Response(st).arrayBuffer())}
-  const o=JSON.parse(new TextDecoder().decode(b));
-  if(!o||typeof o.a!=='string')throw new Error('bad');
-  const items=[];
-  for(let i=0;i<o.a.length&&i<N;i++){const c=o.a[i];if(!/[0-3]/.test(c))continue;const q=(o.e&&Array.isArray(o.e[i])&&o.e[i].length===5)?o.e[i].map(x=>String(x).slice(0,140)):Q[i].q;items.push({q,c:+c,cat:Q[i].c})}
-  if(!items.length)throw new Error('bad');
-  return {name:String(o.n||'Your friend').slice(0,30),items,shuffle:o.s!==0};
+function localSave(){if(!cur)return;LS.set('bq-set-'+cur.id,cur);const l=LS.get('bq-local')||[];if(!l.includes(cur.id)){l.unshift(cur.id);LS.set('bq-local',l.slice(0,100))}}
+function touch(...f){if(!cur)return;f.forEach(x=>dirty.add(x));cur._t=Date.now();localSave();setSave('pending');clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+async function flush(){
+  clearTimeout(saveT);
+  if(!cur||!dirty.size)return;
+  if(!online||!me){setSave('error');return}
+  if(saving){saveT=setTimeout(flush,700);return}
+  saving=true;const f=[...dirty];dirty.clear();setSave('saving');const t=cur._t;
+  try{
+    const row=toRow(cur,f);
+    if(!cur._exists){Object.assign(row,toRow(cur,ALLF))}
+    const {error}=await sb.from('sets').upsert({id:cur.id,owner:me.id,...row},{onConflict:'id'});
+    if(error)throw error;
+    cur._exists=true;cur._synced=Math.max(t,cur._synced||0);localSave();setSave(dirty.size?'pending':'saved');
+  }catch(e){console.warn(e);f.forEach(x=>dirty.add(x));setSave('error')}
+  saving=false;
+  if(dirty.size){clearTimeout(saveT);saveT=setTimeout(flush,1500)}
 }
+addEventListener('pagehide',()=>{localSave();flush()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){localSave();flush()}});
 
-/* ================= create ================= */
+async function newSet(){
+  await flush();
+  const nm=LS.get('bq-name')||ghName()||'';
+  cur={id:crypto.randomUUID(),title:'',description:'',thumb:'p:'+Math.floor(Math.random()*PRESETS),visibility:'private',ans:Array(N).fill(-1),ed:{},shuffle:true,owner_name:nm,_t:Date.now(),_exists:false};
+  dirty=new Set(ALLF);localSave();flush();
+  history.pushState(null,'',SITE+'?edit='+cur.id);
+  renderEditor();
+}
+async function openEditor(id){
+  await flush();
+  let remote=null,local=LS.get('bq-set-'+id);
+  if(online){try{remote=await q(sb.from('sets').select(COLS).eq('id',id).maybeSingle())}catch(e){}}
+  if(remote&&me&&remote.owner!==me.id){toast("That set belongs to someone else");openPlay(id);return}
+  if(remote){cur=fromRow(remote);cur._exists=true;
+    if(local&&local._t>(local._synced||0)&&local._t>cur._t){cur={...local,_exists:true};dirty=new Set(ALLF);setTimeout(flush,300)}else dirty=new Set()}
+  else if(local){cur=local;cur._exists=false;dirty=new Set(ALLF);setTimeout(flush,300)}
+  else{toast("Couldn't open that set");openMine();return}
+  if(!Array.isArray(cur.ans)||cur.ans.length<N)cur.ans=(cur.ans||[]).concat(Array(N-(cur.ans||[]).length).fill(-1));
+  if(!cur.ed)cur.ed={};
+  history.replaceState(null,'',SITE+'?edit='+cur.id);
+  renderEditor();
+}
+function renderEditor(){
+  editing.clear();cat=-1;filter='all';term='';page=0;spot=null;$('#search').value='';
+  document.querySelectorAll('#create .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));
+  $('#setTitle').value=cur.title;$('#setDesc').value=cur.description;$('#myName').value=cur.owner_name;$('#shuffleOpt').checked=cur.shuffle;
+  $('#thumbBtn').innerHTML=thumbHTML(cur.thumb)+'<span>Change thumbnail</span>';
+  renderVis();setSave(dirty.size?'pending':'saved');
+  renderRail();renderList();counts();show('create');
+}
+function renderVis(){document.querySelectorAll('#visSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vis===cur.visibility))}
+$('#visSeg').addEventListener('click',e=>{const b=e.target.closest('[data-vis]');if(!b)return;cur.visibility=b.dataset.vis;renderVis();touch('visibility');toast(cur.visibility==='public'?'Public: anyone can find and play it':cur.visibility==='unlisted'?'Link only: people with the link can play':'Private: only you can see it')});
+$('#setTitle').addEventListener('input',e=>{cur.title=e.target.value.slice(0,80);touch('title')});
+$('#setDesc').addEventListener('input',e=>{cur.description=e.target.value.slice(0,300);touch('description')});
+$('#myName').addEventListener('input',e=>{cur.owner_name=e.target.value.slice(0,30);LS.set('bq-name',cur.owner_name);touch('owner_name')});
+$('#shuffleOpt').addEventListener('change',e=>{cur.shuffle=e.target.checked;touch('shuffle')});
+
 function card(i){
-  const q=qOf(i),a=draft.ans[i],c=Q[i].c,on=a>=0?'on':'';
-  if(editing.has(i))return `<article class="qc ${on}" data-i="${i}"><div class="qh"><span class="num">#${i+1}</span><input type="text" class="eq" data-k="0" value="${esc(q[0])}" aria-label="Question ${i+1}"></div><div class="opts">${[1,2,3,4].map(k=>`<div class="eo"><input type="radio" name="r${i}" data-rad="${k-1}" ${a===k-1?'checked':''} aria-label="Answer ${k} is mine"><input type="text" class="eq" data-k="${k}" value="${esc(q[k])}" aria-label="Answer ${k}"></div>`).join('')}</div><p class="hint" style="margin:8px 0 0;font-size:14px">Tick the circle next to your real answer.</p><div class="qa"><button class="lnk" data-act="done">Done editing</button>${draft.ed[i]?'<button class="lnk" data-act="reset">Restore original</button>':''}</div></article>`;
+  const q=qOf(i),a=cur.ans[i],c=Q[i].c,on=a>=0?'on':'';
+  if(editing.has(i))return `<article class="qc ${on}" data-i="${i}"><div class="qh"><span class="num">#${i+1}</span><input type="text" class="eq" data-k="0" value="${esc(q[0])}" aria-label="Question ${i+1}"></div><div class="opts">${[1,2,3,4].map(k=>`<div class="eo"><input type="radio" name="r${i}" data-rad="${k-1}" ${a===k-1?'checked':''} aria-label="Answer ${k} is mine"><input type="text" class="eq" data-k="${k}" value="${esc(q[k])}" aria-label="Answer ${k}"></div>`).join('')}</div><p class="hint" style="margin:8px 0 0;font-size:14px">Tick the circle next to your real answer.</p><div class="qa"><button class="lnk" data-act="done">Done editing</button>${cur.ed[i]?'<button class="lnk" data-act="reset">Restore original</button>':''}</div></article>`;
   return `<article class="qc ${on}" data-i="${i}"><div class="qh"><span class="num">#${i+1}</span><h3>${esc(q[0])}</h3><span class="qcat">${CATS[c].n}</span></div><div class="opts">${[1,2,3,4].map(k=>`<button class="op ${a===k-1?'sel':''}" data-pick="${k-1}" aria-pressed="${a===k-1}">${esc(q[k])}</button>`).join('')}</div><div class="qa"><button class="lnk" data-act="edit">Edit wording</button>${a>=0?'<button class="lnk" data-act="skip">Leave this one out</button>':''}</div></article>`;
 }
 function ids(){
-  const t=term.toLowerCase().trim();
-  const src=spot||[...Array(N).keys()];
-  return src.filter(i=>{const a=draft.ans[i];
-    if(!spot&&cat>=0&&Q[i].c!==cat)return false;
-    if(filter==='on'&&a<0)return false;if(filter==='off'&&a>=0)return false;
-    return !t||qOf(i).join(' ').toLowerCase().includes(t)});
+  const t=term.toLowerCase().trim(),src=spot||[...Array(N).keys()];
+  return src.filter(i=>{const a=cur.ans[i];if(!spot&&cat>=0&&Q[i].c!==cat)return false;if(filter==='on'&&a<0)return false;if(filter==='off'&&a>=0)return false;return !t||qOf(i).join(' ').toLowerCase().includes(t)});
 }
 function renderRail(){
-  const tot=CATS.map(()=>0),on=CATS.map(()=>0);
-  Q.forEach((x,i)=>{tot[x.c]++;if(draft.ans[i]>=0)on[x.c]++});
-  const all=draft.ans.filter(a=>a>=0).length;
-  $('#rail').innerHTML=`<button class="rb" data-c="-1" aria-pressed="${cat<0}"><span class="ic"><svg viewBox="0 0 20 20" width="18" height="18"><rect x="3" y="3" width="6" height="6" rx="2" fill="currentColor"/><rect x="11" y="3" width="6" height="6" rx="2" fill="currentColor"/><rect x="3" y="11" width="6" height="6" rx="2" fill="currentColor"/><rect x="11" y="11" width="6" height="6" rx="2" fill="currentColor"/></svg></span>All questions<small>${all}/${fmt(N)}</small></button>`+
-   CATS.map((c,k)=>`<button class="rb" data-c="${k}" aria-pressed="${cat===k}"><span class="ic">${icon(k)}</span>${c.n}<small>${on[k]}/${tot[k]}</small></button>`).join('');
+  const tot=CATS.map(()=>0),on=CATS.map(()=>0);Q.forEach((x,i)=>{tot[x.c]++;if(cur.ans[i]>=0)on[x.c]++});
+  const all=cur.ans.filter(a=>a>=0).length;
+  $('#rail').innerHTML=`<button class="rb" data-c="-1" aria-pressed="${cat<0}"><span class="ic"><svg viewBox="0 0 20 20" width="18" height="18"><rect x="3" y="3" width="6" height="6" rx="2" fill="currentColor"/><rect x="11" y="3" width="6" height="6" rx="2" fill="currentColor"/><rect x="3" y="11" width="6" height="6" rx="2" fill="currentColor"/><rect x="11" y="11" width="6" height="6" rx="2" fill="currentColor"/></svg></span>All questions<small>${all}/${fmt(N)}</small></button>`+CATS.map((c,k)=>`<button class="rb" data-c="${k}" aria-pressed="${cat===k}"><span class="ic">${icon(k)}</span>${c.n}<small>${on[k]}/${tot[k]}</small></button>`).join('');
 }
 function renderList(){
-  const L=ids(),pages=Math.max(1,Math.ceil(L.length/PER));
-  if(page>=pages)page=pages-1;
-  const slice=L.slice(page*PER,page*PER+PER);
-  $('#list').innerHTML=slice.length?slice.map(card).join(''):'<p class="empty">No questions match. Try another search or filter.</p>';
+  const L=ids(),pages=Math.max(1,Math.ceil(L.length/PER));if(page>=pages)page=pages-1;
+  const sl=L.slice(page*PER,page*PER+PER);
+  $('#list').innerHTML=sl.length?sl.map(card).join(''):'<p class="empty">No questions match. Try another search or filter.</p>';
   $('#pager').innerHTML=pages>1?`<button class="btn ghost sm" data-pg="${page-1}" ${page?'':'disabled'}>Previous</button><span>Page ${page+1} of ${pages} · ${fmt(L.length)} questions</span><button class="btn ghost sm" data-pg="${page+1}" ${page<pages-1?'':'disabled'}>Next</button>`:(L.length?`<span>${fmt(L.length)} question${L.length===1?'':'s'}</span>`:'');
-  $('#spotBox').innerHTML=spot?`<div class="spot">Quick round: ${spot.filter(i=>draft.ans[i]>=0).length} of ${spot.length} random questions answered<button class="lnk" id="spotOff">Back to all questions</button></div>`:'';
+  $('#spotBox').innerHTML=spot?`<div class="spot">Quick round: ${spot.filter(i=>cur.ans[i]>=0).length} of ${spot.length} random questions answered<button class="lnk" id="spotOff">Back to all questions</button></div>`:'';
 }
 function reCard(i){const el=$(`.qc[data-i="${i}"]`);if(el)el.outerHTML=card(i);counts();renderRail();if(spot)renderList()}
-function counts(){
-  const n=draft.ans.filter(a=>a>=0).length;
-  $('#cnt').textContent=fmt(n);$('#progI').style.width=Math.max(n?1.5:0,n/N*100)+'%';
-  $('#make').disabled=n<5;$('#mkErr').textContent=n<5?`Pick at least ${5-n} more to make your quiz.`:'';
-}
-function openCreate(){$('#myName').value=draft.name||'';renderRail();renderList();counts();show('create')}
-const top=()=>{const b=$('#create .layout');window.scrollTo({top:Math.max(0,b.getBoundingClientRect().top+scrollY-110),behavior:reduce?'auto':'smooth'})};
-
-$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=+b.dataset.c;spot=null;page=0;renderRail();renderList();top()});
-$('#pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;page=+b.dataset.pg;renderList();top()});
+function counts(){const n=cur.ans.filter(a=>a>=0).length;$('#cnt').textContent=fmt(n);$('#progI').style.width=Math.max(n?1.5:0,n/N*100)+'%';$('#make').disabled=n<5;$('#mkErr').textContent=n<5?`Pick at least ${5-n} more to publish your set.`:''}
+const toTop=()=>{const b=$('#create .layout');window.scrollTo({top:Math.max(0,b.getBoundingClientRect().top+scrollY-110),behavior:reduce?'auto':'smooth'})};
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=+b.dataset.c;spot=null;page=0;renderRail();renderList();toTop()});
+$('#pager').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b||b.disabled)return;page=+b.dataset.pg;renderList();toTop()});
 $('#spotBox').addEventListener('click',e=>{if(e.target.id==='spotOff'){spot=null;page=0;renderList()}});
 $('#list').addEventListener('click',e=>{
   const c=e.target.closest('.qc');if(!c)return;const i=+c.dataset.i;
   const p=e.target.closest('[data-pick]');
-  if(p){const v=+p.dataset.pick;draft.ans[i]=draft.ans[i]===v?-1:v;save();reCard(i);return}
+  if(p){const v=+p.dataset.pick;cur.ans[i]=cur.ans[i]===v?-1:v;touch('answers');reCard(i);return}
   const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
   if(act==='edit')editing.add(i);if(act==='done')editing.delete(i);
-  if(act==='reset'){delete draft.ed[i];save()}if(act==='skip'){draft.ans[i]=-1;save()}
+  if(act==='reset'){delete cur.ed[i];touch('edits')}if(act==='skip'){cur.ans[i]=-1;touch('answers')}
   reCard(i);if(act==='edit'){const f=$(`.qc[data-i="${i}"] .eq`);if(f)f.focus()}
 });
-$('#list').addEventListener('change',e=>{const r=e.target.closest('[data-rad]');if(!r)return;const c=r.closest('.qc'),i=+c.dataset.i;draft.ans[i]=+r.dataset.rad;save();c.classList.add('on');counts();renderRail()});
-$('#list').addEventListener('input',e=>{
-  const f=e.target.closest('.eq');if(!f)return;const i=+f.closest('.qc').dataset.i;
-  if(!draft.ed[i])draft.ed[i]=Q[i].q.slice();
-  draft.ed[i][+f.dataset.k]=f.value.slice(0,140);
-  if(draft.ed[i].every((v,k)=>v===Q[i].q[k]))delete draft.ed[i];save();
-});
-$('#myName').addEventListener('input',e=>{draft.name=e.target.value.slice(0,30);save()});
+$('#list').addEventListener('change',e=>{const r=e.target.closest('[data-rad]');if(!r)return;const c=r.closest('.qc'),i=+c.dataset.i;cur.ans[i]=+r.dataset.rad;touch('answers');c.classList.add('on');counts();renderRail()});
+$('#list').addEventListener('input',e=>{const f=e.target.closest('.eq');if(!f)return;const i=+f.closest('.qc').dataset.i;if(!cur.ed[i])cur.ed[i]=Q[i].q.slice();cur.ed[i][+f.dataset.k]=f.value.slice(0,140);if(cur.ed[i].every((v,k)=>v===Q[i].q[k]))delete cur.ed[i];touch('edits')});
 let sT;$('#search').addEventListener('input',e=>{clearTimeout(sT);sT=setTimeout(()=>{term=e.target.value;page=0;renderList()},120)});
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;page=0;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()}));
+document.querySelectorAll('#create .chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;page=0;document.querySelectorAll('#create .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()}));
 $('#rand').addEventListener('click',()=>{
-  const pool=[...Array(N).keys()].filter(i=>draft.ans[i]<0&&(cat<0||Q[i].c===cat));
+  const pool=[...Array(N).keys()].filter(i=>cur.ans[i]<0&&(cat<0||Q[i].c===cat));
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
   if(!pool.length){toast('You already picked every question here!');return}
-  spot=pool.slice(0,25);filter='all';page=0;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));renderList();top();
+  spot=pool.slice(0,25);filter='all';page=0;document.querySelectorAll('#create .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));renderList();toTop();
 });
 let clearT=0;
 $('#clearAll').addEventListener('click',e=>{
   const b=e.currentTarget;
   if(!clearT){b.textContent='Tap again to clear';clearT=setTimeout(()=>{b.textContent='Clear all';clearT=0},2500);return}
   clearTimeout(clearT);clearT=0;b.textContent='Clear all';
-  draft.ans=Array(N).fill(-1);draft.ed={};editing.clear();spot=null;save();renderRail();renderList();counts();toast('All answers cleared');
+  cur.ans=Array(N).fill(-1);cur.ed={};editing.clear();spot=null;touch('answers','edits');renderRail();renderList();counts();toast('All answers cleared');
 });
-$('#make').addEventListener('click',async()=>{
-  const name=$('#myName').value.trim();
-  if(!name){$('#mkErr').textContent='Add your name at the top first.';$('#myName').focus();window.scrollTo({top:0,behavior:'smooth'});return}
-  draft.name=name;save();
-  const e={};draft.ans.forEach((a,i)=>{if(a>=0&&draft.ed[i])e[i]=draft.ed[i]});
-  let a=draft.ans.map(x=>x<0?'.':x).join('').replace(/\.+$/,'');
-  const code=await pack({v:2,n:name,a,e,s:draft.shuffle?1:0});
-  ignoreHash=code;try{location.hash=code}catch(err){}
-  $('#codeOut').value=code;
-  const n=draft.ans.filter(x=>x>=0).length;
-  $('#shTitle').textContent=`${name}'s quiz is ready!`;
-  document.querySelector('#share .hint').textContent=`${fmt(n)} question${n===1?'':'s'} about you. Send it to your friend any way you like.`;
-  makeQR(location.href);
-  show('share');burst(innerWidth/2,innerHeight/3,24);
+$('#make').addEventListener('click',()=>{
+  if(!cur.owner_name.trim()){$('#mkErr').textContent='Add your name at the top first.';$('#myName').focus();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(!cur.title.trim()){cur.title=`How well do you know ${cur.owner_name.trim()}?`;$('#setTitle').value=cur.title;touch('title')}
+  openShare();
+});
+
+/* thumbnail modal */
+function renderPgrid(){$('#pgrid').innerHTML=Array.from({length:PRESETS},(_,k)=>`<button data-p="${k}" aria-pressed="${cur.thumb==='p:'+k}" aria-label="Design ${k+1}">${thumbHTML('p:'+k)}</button>`).join('')}
+$('#thumbBtn').addEventListener('click',()=>{renderPgrid();$('#thumbErr').textContent='';$('#thumbModal').hidden=false});
+$('#thumbDone').addEventListener('click',()=>{$('#thumbModal').hidden=true});
+$('#thumbModal').addEventListener('click',e=>{if(e.target.id==='thumbModal')$('#thumbModal').hidden=true});
+$('#pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;setThumb('p:'+b.dataset.p)});
+function setThumb(t){cur.thumb=t;touch('thumb');$('#thumbBtn').innerHTML=thumbHTML(t)+'<span>Change thumbnail</span>';renderPgrid()}
+$('#thumbFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!/^image\//.test(f.type)){$('#thumbErr').textContent='Please pick an image file.';return}
+  try{
+    const url=URL.createObjectURL(f);const img=new Image();
+    await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});
+    const W=480,H=270,cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');
+    const s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    URL.revokeObjectURL(url);
+    let qv=.82,d=cv.toDataURL('image/jpeg',qv);while(d.length>200000&&qv>.3){qv-=.12;d=cv.toDataURL('image/jpeg',qv)}
+    setThumb(d);$('#thumbErr').textContent='';toast('Thumbnail updated');
+  }catch(err){$('#thumbErr').textContent="That picture couldn't be loaded. Try another one."}
 });
 
 /* ================= share ================= */
-function makeQR(url){
-  const box=$('#qr');box.innerHTML='';
-  try{
-    if(!window.QRCode)throw 0;
-    const d=document.createElement('div');box.appendChild(d);
-    new QRCode(d,{text:url,width:340,height:340,colorDark:'#3b0f26',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});
-    const p=document.createElement('p');p.textContent='Scan to play';box.appendChild(p);
-  }catch(e){box.innerHTML='<p>This quiz is too big for a QR code. Send the link or code instead.</p>'}
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=s=>{const o=new Uint8Array(s.length/2);for(let i=0;i<o.length;i++)o[i]=parseInt(s.substr(i*2,2),16);return o};
+async function pack(obj){let b=new TextEncoder().encode(JSON.stringify(obj)),p='j';if(window.CompressionStream){try{const st=new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'));b=new Uint8Array(await new Response(st).arrayBuffer());p='z'}catch(e){}}return 'fq'+p+hex(b)}
+async function unpack(code){
+  code=String(code).trim().replace(/^.*#/,'').replace(/\s+/g,'').toLowerCase();
+  if(!/^fq[jz][0-9a-f]+$/.test(code)||code.length%2)throw new Error('bad');
+  let b=unhex(code.slice(3));
+  if(code[2]==='z'){const st=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'));b=new Uint8Array(await new Response(st).arrayBuffer())}
+  const o=JSON.parse(new TextDecoder().decode(b));if(!o||typeof o.a!=='string')throw new Error('bad');
+  return buildQuiz({id:null,owner:null,owner_name:o.n,title:'',description:'',thumb:'p:0',answers:o.a,edits:o.e,shuffle:o.s!==0},code.slice(0,40));
 }
-async function copy(text,msg){
-  try{await navigator.clipboard.writeText(text);toast(msg)}
-  catch(e){const t=$('#codeOut');t.focus();t.select();toast('Copy blocked here. The code is selected, press Ctrl+C.')}
+function buildQuiz(s,key){
+  const items=[];const a=String(s.answers||'');
+  for(let i=0;i<a.length&&i<N;i++){const c=a[i];if(!/[0-3]/.test(c))continue;const e=s.edits&&s.edits[i];const q=Array.isArray(e)&&e.length===5?e.map(x=>String(x).slice(0,140)):Q[i].q;items.push({q,c:+c,cat:Q[i].c,i})}
+  if(!items.length)throw new Error('empty');
+  return {id:s.id,owner:s.owner,name:String(s.owner_name||'Your friend').slice(0,30),title:s.title||'',desc:s.description||'',thumb:s.thumb||'p:0',items,shuffle:s.shuffle!==false,key:key||s.id};
 }
-$('#copyCode').addEventListener('click',()=>copy($('#codeOut').value,'Code copied! Send it to your friend.'));
-$('#copyLink').addEventListener('click',()=>copy(location.href,'Link copied! Send it to your friend.'));
-$('#playHere').addEventListener('click',async()=>{quiz=await unpack($('#codeOut').value);openIntro()});
-$('#backEdit').addEventListener('click',openCreate);
+function makeQR(el,url){
+  el.innerHTML='';
+  try{if(!window.QRCode)throw 0;const d=document.createElement('div');el.appendChild(d);new QRCode(d,{text:url,width:340,height:340,colorDark:'#3b0f26',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});const p=document.createElement('p');p.textContent='Scan to play';el.appendChild(p)}
+  catch(e){el.innerHTML='<p>Send the link instead.</p>'}
+}
+async function copyText(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){toast('Copy blocked. Select the link and copy it.')}}
+async function openShare(){
+  await flush();
+  const n=cur.ans.filter(a=>a>=0).length;
+  $('#shTitle').textContent=cur.visibility==='private'?'Who can play your set?':'Your set is ready!';
+  $('#shSub').textContent=`"${cur.title||'Untitled set'}" · ${fmt(n)} question${n===1?'':'s'}`;
+  if(cur.visibility==='private'){
+    $('#shBody').innerHTML=`<p class="hint" style="font-size:16px;margin-top:14px">Right now it's private, so only you can see it. Pick how you want to share it:</p>
+      <div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px;text-align:left">
+        <button class="note" data-setvis="unlisted" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><h3 style="font-size:20px">Link only</h3><p class="hint">Only people you send the link to can play.</p></button>
+        <button class="note" data-setvis="public" style="cursor:pointer;text-align:left;font:inherit;color:inherit;border-color:var(--pink2)"><h3 style="font-size:20px">Public</h3><p class="hint">Anyone can find it in Explore and play.</p></button>
+      </div><div class="row" style="justify-content:center"><button class="btn ghost" id="backEdit">Back to editing</button></div>`;
+  }else{
+    const link=SITE+'?s='+cur.id;
+    $('#shBody').innerHTML=`<div class="sharegrid">
+      <div><label class="f" for="linkOut">Link to your set</label><input type="text" id="linkOut" readonly value="${esc(link)}">
+        <div class="row"><button class="btn sm" id="copyLink">Copy link</button><button class="btn ghost sm" id="playHere">Let a friend play here</button></div>
+        <p class="hint">${cur.visibility==='public'?'It\'s public, so it also shows up in Explore.':'It\'s link only, so only people with this link can play.'} When someone plays, you'll see them under <b>Live</b> and can chat with them.</p>
+        <div class="row"><button class="lnk" data-setvis="${cur.visibility==='public'?'unlisted':'public'}">${cur.visibility==='public'?'Make it link only':'Make it public'}</button><button class="lnk" data-setvis="private">Make it private</button></div>
+      </div><div class="qr" id="qr"></div></div>
+      <hr class="sep"><div class="row" style="justify-content:center"><button class="btn ghost" id="backEdit">Keep editing</button><button class="btn ghost" id="toMine">My sets</button></div>`;
+    makeQR($('#qr'),link);
+  }
+  show('share');
+}
+$('#shBody').addEventListener('click',async e=>{
+  const v=e.target.closest('[data-setvis]');
+  if(v){cur.visibility=v.dataset.setvis;touch('visibility');await flush();if(cur.visibility!=='private'){burst(innerWidth/2,innerHeight/3,24)}openShare();return}
+  if(e.target.closest('#copyLink'))copyText($('#linkOut').value,'Link copied! Send it to your friend.');
+  if(e.target.closest('#playHere'))openPlay(cur.id);
+  if(e.target.closest('#backEdit'))openEditor(cur.id);
+  if(e.target.closest('#toMine'))openMine();
+});
 
-/* ================= take ================= */
-function catChips(items){
-  const c=CATS.map(()=>0);items.forEach(x=>c[x.cat]++);
-  return c.map((n,k)=>n?`<span class="ctag">${icon(k,15)}${CATS[k].n} · ${n}</span>`:'').join('');
+/* ================= my sets ================= */
+let mySets=[];
+const badge=v=>v==='public'?'<span class="badge2 pub">Public</span>':v==='unlisted'?'<span class="badge2 unl">Link only</span>':'<span class="badge2 prv">Private</span>';
+async function importOld(){
+  if(LS.get('bq-imported'))return;LS.set('bq-imported',1);
+  const d=LS.get('friendquiz-draft-v2')||LS.get('friendquiz-draft-v1');
+  if(!d||!Array.isArray(d.ans)||!d.ans.some(a=>a>=0))return;
+  const ans=Array(N).fill(-1);d.ans.forEach((a,i)=>{if(i<N)ans[i]=a});
+  const c={id:crypto.randomUUID(),title:d.name?`How well do you know ${d.name}?`:'My first set',description:'',thumb:'p:0',visibility:'private',ans,ed:d.ed||{},shuffle:d.shuffle!==false,owner_name:d.name||'',_t:Date.now()};
+  const prev=cur;cur=c;dirty=new Set(ALLF);localSave();await flush();cur=prev;dirty=new Set();
+}
+async function openMine(){
+  await flush();show('mine');history.replaceState(null,'',SITE+'?mine');
+  $('#mineGrid').innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  $('#guestNote').innerHTML=online&&isGuest()?`<div class="note" style="margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span style="font-weight:800">You're a guest, so your sets are saved on this device. Sign in to keep them everywhere.</span><button class="btn sm" id="guestSign">${ghIcon}Sign in with GitHub</button></div>`:(!online?'<div class="offline">You\'re offline. Showing sets saved on this device.</div>':'');
+  let rows=[];
+  if(online){try{await importOld();rows=await q(sb.from('sets').select(LIST_COLS).eq('owner',me.id).order('updated_at',{ascending:false}))}catch(e){console.warn(e)}}
+  const have=new Set(rows.map(r=>r.id));
+  for(const id of LS.get('bq-local')||[]){if(have.has(id))continue;const l=LS.get('bq-set-'+id);if(l&&(!online||!l._exists)&&(!me||!l.owner||l.owner===me.id))rows.push({id,title:l.title,thumb:l.thumb,visibility:l.visibility,q_count:l.ans.filter(a=>a>=0).length,plays:0,updated_at:new Date(l._t).toISOString(),_local:true})}
+  mySets=rows;renderMine();
+}
+function renderMine(){
+  const live=liveCounts();
+  $('#mineGrid').innerHTML=mySets.length?mySets.map(s=>`<article class="scard" data-id="${esc(s.id)}">
+    <button class="th" data-act="edit" aria-label="Edit ${esc(s.title||'Untitled set')}">${thumbHTML(s.thumb)}<span class="badge2" style="position:absolute;left:10px;top:10px">${s.visibility==='public'?'Public':s.visibility==='unlisted'?'Link only':'Private'}</span>${live[s.id]?`<span class="badge2 live" style="position:absolute;right:10px;top:10px"><span class="dot"></span>${live[s.id]} live</span>`:''}<span class="cnt">${fmt(s.q_count)} Qs</span></button>
+    <div class="bd"><h3 data-act="edit">${esc(s.title||'Untitled set')}</h3><span class="by">${fmt(s.plays)} play${s.plays===1?'':'s'} · edited ${ago(s.updated_at)}${s._local?' · on this device':''}</span>
+    <div class="ac"><button class="btn sm" data-act="edit">Edit</button><button class="btn ghost sm" data-act="share">Share</button>${live[s.id]?'<button class="btn ghost sm" data-act="live">Watch</button>':''}<button class="lnk" data-act="del">Delete</button></div></div></article>`).join('')
+  :`<div class="empty" style="grid-column:1/-1">No sets yet. Make your first one!<div class="row" style="justify-content:center"><button class="btn" data-act="new">Make a set</button></div></div>`;
+}
+const delT={};
+$('#mineGrid').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+  if(act==='new')return newSet();
+  const id=b.closest('[data-id]')?.dataset.id;if(!id)return;
+  if(act==='edit')return openEditor(id);
+  if(act==='share'){await openEditor(id);return openShare()}
+  if(act==='live')return openLive();
+  if(act==='del'){
+    if(!delT[id]){b.textContent='Tap again to delete';delT[id]=setTimeout(()=>{b.textContent='Delete';delete delT[id]},2500);return}
+    clearTimeout(delT[id]);delete delT[id];
+    try{if(online)await q(sb.from('sets').delete().eq('id',id));LS.del('bq-set-'+id);LS.set('bq-local',(LS.get('bq-local')||[]).filter(x=>x!==id));if(cur&&cur.id===id){cur=null;dirty=new Set()}mySets=mySets.filter(s=>s.id!==id);renderMine();toast('Set deleted')}
+    catch(err){toast("Couldn't delete it. Try again.")}
+  }
+});
+$('#guestNote').addEventListener('click',e=>{if(e.target.closest('#guestSign'))signIn()});
+
+/* ================= explore ================= */
+let pub=null,exSort='new',exTerm='';
+async function loadExplore(){
+  $('#exGrid').innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  if(!online){pub=null;renderExplore();return}
+  try{pub=await q(sb.from('sets').select(LIST_COLS).eq('visibility','public').gt('q_count',0).order('updated_at',{ascending:false}).limit(120))}catch(e){console.warn(e);pub=null}
+  renderExplore();
+}
+function renderExplore(){
+  if(!pub){$('#exGrid').innerHTML=`<div class="empty" style="grid-column:1/-1">${online?"Couldn't load public sets right now.":"You're offline, so public sets can't load."}</div>`;$('#statSets').textContent='–';return}
+  $('#statSets').textContent=fmt(pub.length);
+  const t=exTerm.toLowerCase().trim();
+  let L=pub.filter(s=>!t||(s.title+' '+s.description+' '+s.owner_name).toLowerCase().includes(t));
+  if(exSort==='top')L=[...L].sort((a,b)=>b.plays-a.plays);
+  $('#exGrid').innerHTML=L.length?L.map(s=>`<article class="scard" data-id="${esc(s.id)}">
+    <button class="th" data-act="play" aria-label="Play ${esc(s.title||'Untitled set')}">${thumbHTML(s.thumb)}<span class="cnt">${fmt(s.q_count)} Qs</span></button>
+    <div class="bd"><h3 data-act="play">${esc(s.title||'Untitled set')}</h3><span class="by">by ${esc(s.owner_name||'someone')} · ${fmt(s.plays)} play${s.plays===1?'':'s'}</span>${s.description?`<p class="ds">${esc(s.description)}</p>`:''}
+    <div class="ac"><button class="btn sm" data-act="play">Play</button>${me&&s.owner===me.id?'<button class="btn ghost sm" data-act="edit">Edit</button>':''}</div></div></article>`).join('')
+  :`<div class="empty" style="grid-column:1/-1">${pub.length?'No sets match your search.':'No public sets yet. Be the first to publish one!'}<div class="row" style="justify-content:center"><button class="btn" data-act="new">Make a set</button></div></div>`;
+}
+$('#exGrid').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='new')return newSet();const id=b.closest('[data-id]').dataset.id;if(b.dataset.act==='edit')return openEditor(id);openPlay(id)});
+let exT;$('#exSearch').addEventListener('input',e=>{clearTimeout(exT);exT=setTimeout(()=>{exTerm=e.target.value;renderExplore()},120)});
+document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{exSort=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderExplore()}));
+
+/* ================= play ================= */
+let quiz=null,run=null;
+function catChips(items){const c=CATS.map(()=>0);items.forEach(x=>c[x.cat]++);return c.map((n,k)=>n?`<span class="ctag">${icon(k,15)}${CATS[k].n} · ${n}</span>`:'').join('')}
+async function openPlay(id){
+  await flush();
+  try{
+    if(!online)throw new Error('offline');
+    const s=await q(sb.from('sets').select(COLS).eq('id',id).maybeSingle());
+    if(!s)throw new Error('missing');
+    quiz=buildQuiz(s);
+  }catch(e){toast(e.message==='offline'?"You're offline, so this set can't load.":"Couldn't find that set. It may be private or deleted.");goHome();return}
+  history.replaceState(null,'',SITE+'?s='+id);
+  openIntro();
 }
 function openIntro(){
   const n=quiz.items.length;
-  $('#inCount').textContent=`${fmt(n)} question${n===1?'':'s'}`;
-  $('#inTitle').textContent=`How well do you know ${quiz.name}?`;
-  $('#inSub').textContent=`Guess what ${quiz.name} answered. Every right answer builds your bestie score.`;
+  $('#inThumb').innerHTML=thumbHTML(quiz.thumb);$('#inThumb').hidden=!quiz.id;
+  $('#inCount').textContent=`${fmt(n)} question${n===1?'':'s'} · by ${quiz.name}`;
+  $('#inTitle').textContent=quiz.title||`How well do you know ${quiz.name}?`;
+  $('#inSub').textContent=quiz.desc||`Guess what ${quiz.name} answered. Every right answer builds your bestie score.`;
   $('#inCats').innerHTML=catChips(quiz.items);
-  $('#frName').value='';$('#frErr').textContent='';show('intro');
+  $('#frName').value=LS.get('bq-player')||(ghName()||'');$('#frErr').textContent='';
+  const canLive=!!(quiz.id&&online);$('#liveOptBox').hidden=!canLive;$('#liveOptTxt').textContent=`Play live and chat with ${quiz.name}`;
+  const saved=LS.get('bq-run-'+quiz.key);
+  $('#inResume').innerHTML=saved&&saved.pos<saved.order.length&&saved.order.length===n?`<div class="resume"><span>Welcome back, ${esc(saved.fn)}! You stopped at question ${saved.pos+1} of ${fmt(n)}.</span><button class="btn sm" id="resumeBtn">Continue</button><button class="lnk" id="restartBtn">Start over</button></div>`:'';
+  show('intro');
 }
-$('#startQ').addEventListener('click',()=>{
+$('#inResume').addEventListener('click',e=>{
+  if(e.target.closest('#resumeBtn')){const s=LS.get('bq-run-'+quiz.key);run={...s,locked:false,picks:(s.picks||[]).map(p=>({it:quiz.items[p[0]],v:p[1],ok:!!p[2]}))};beginTake()}
+  if(e.target.closest('#restartBtn')){LS.del('bq-run-'+quiz.key);$('#inResume').innerHTML=''}
+});
+$('#startQ').addEventListener('click',async()=>{
   const fn=$('#frName').value.trim();
   if(!fn){$('#frErr').textContent='Type your name to start.';$('#frName').focus();return}
+  LS.set('bq-player',fn);
   const order=quiz.items.map((_,i)=>i);
   if(quiz.shuffle)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-  run={fn,order,pos:0,score:0,streak:0,best:0,picks:[],locked:false};
-  const n=order.length;
-  $('#hearts').innerHTML=n<=60?order.map(()=>'<i></i>').join(''):'';
-  $('#hearts').style.display=n<=60?'flex':'none';
-  drawQ();show('take');
+  run={fn,order,pos:0,score:0,streak:0,best:0,picks:[],locked:false,sid:null};
+  if(quiz.id&&online){
+    sb.rpc('add_play',{set_id:quiz.id}).then(()=>{},()=>{});
+    if($('#liveOpt').checked){
+      try{const s=await q(sb.from('sessions').insert({set_id:quiz.id,set_owner:quiz.owner,player_name:fn,state:{}}).select('id').single());run.sid=s.id}
+      catch(e){console.warn(e);toast("Live chat couldn't start, but you can still play.")}
+    }
+  }
+  beginTake();
 });
+function saveRun(){if(!run||!quiz)return;LS.set('bq-run-'+quiz.key,{fn:run.fn,order:run.order,pos:run.pos,score:run.score,streak:run.streak,best:run.best,sid:run.sid,picks:run.picks.map(p=>[quiz.items.indexOf(p.it),p.v,p.ok?1:0])})}
+function beginTake(){
+  const n=run.order.length;
+  $('#hearts').innerHTML=n<=60?run.order.map((_,k)=>{const p=run.picks[k];return `<i class="${p?(p.ok?'g':'c'):''}"></i>`}).join(''):'';
+  $('#hearts').style.display=n<=60?'flex':'none';
+  show('take');
+  if(run.sid)chatStart(run.sid,run.fn,quiz.name,'Live with '+quiz.name);
+  if(run.pos>=n){drawResult();return}
+  drawQ();
+}
+function pushLive(extra){
+  if(!run||!run.sid||!online)return;
+  const it=quiz.items[run.order[Math.min(run.pos,run.order.length-1)]];
+  const last=run.picks[run.picks.length-1];
+  const state={pos:run.pos,total:run.order.length,score:run.score,streak:run.streak,best:run.best,title:quiz.title||`How well do you know ${quiz.name}?`,
+    cur:it?{q:it.q,cat:it.cat,pick:run.locked&&last?last.v:null,c:run.locked?it.c:null}:null,
+    hist:run.picks.slice(-40).map(p=>[p.it.q[0],p.it.q[p.v+1],p.it.q[p.it.c+1],p.ok?1:0]),...extra};
+  sb.from('sessions').update({state,updated_at:new Date().toISOString()}).eq('id',run.sid).then(({error})=>{if(error)console.warn(error)});
+}
 function drawQ(){
-  const it=quiz.items[run.order[run.pos]],tot=run.order.length;
-  run.locked=false;
-  $('#qPos').textContent=`Question ${run.pos+1} of ${fmt(tot)}`;
-  $('#qScore').textContent=`${run.score} right`;
+  const it=quiz.items[run.order[run.pos]],tot=run.order.length;run.locked=false;
+  $('#qPos').textContent=`Question ${run.pos+1} of ${fmt(tot)}`;$('#qScore').textContent=`${run.score} right`;
   $('#stk').textContent=run.streak;$('#streak').classList.toggle('hot',run.streak>=3);
   if(tot>60){$('#hearts').style.display='block';$('#hearts').innerHTML=`<div class="meter" style="margin:0"><i style="width:${run.pos/tot*100}%"></i></div>`}
   $('#qBox').innerHTML=`<div class="qcard"><div class="tape"></div><span class="ctag">${icon(it.cat,15)}${CATS[it.cat].n}</span><h2 class="big">${esc(it.q[0])}</h2><div class="aopts">${[1,2,3,4].map(k=>`<button class="ao" data-a="${k-1}"><span class="k">${k}</span><span>${esc(it.q[k])}</span></button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><div id="nx"></div></div>`;
+  saveRun();pushLive({});
 }
+const cheers=['Correct!','Nailed it!','Bestie behavior!','You know them!','Yes!!','So right!'];
 function answer(v,btn){
   if(run.locked)return;run.locked=true;
   const it=quiz.items[run.order[run.pos]],ok=v===it.c;
@@ -1150,116 +1603,188 @@ function answer(v,btn){
   document.querySelectorAll('.ao').forEach(x=>{x.disabled=true;const xv=+x.dataset.a;if(xv===it.c)x.classList.add('right');else if(xv===v)x.classList.add('wrong');else x.classList.add('dim')});
   const hs=$('#hearts').children;if(hs[run.pos]&&hs[run.pos].tagName==='I')hs[run.pos].className=ok?'g':'c';
   const fb=$('#fb');fb.className='fb '+(ok?'g':'b');
-  const cheers=['Correct!','Nailed it!','Bestie behavior!','You know them!','Yes!!','So right!'];
   fb.textContent=ok?(run.streak>=3?`${cheers[run.streak%cheers.length]} ${run.streak} in a row!`:cheers[Math.floor(Math.random()*cheers.length)]):`Nope! ${quiz.name} picked "${it.q[it.c+1]}".`;
   $('#qScore').textContent=`${run.score} right`;$('#stk').textContent=run.streak;$('#streak').classList.toggle('hot',run.streak>=3);
   if(ok&&btn){const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,run.streak>=3?16:10)}
   const last=run.pos===run.order.length-1;
   $('#nx').innerHTML=`<button class="btn wide" data-next style="margin-top:6px">${last?'See my results':'Next question'}</button>`;
   $('[data-next]').focus({preventScroll:true});
+  pushLive({});
+  const p=run.pos;run.pos++;saveRun();run.pos=p;
 }
-function next(){if(!run||!run.locked)return;run.pos++;if(run.pos>=run.order.length)drawResult();else{drawQ();window.scrollTo({top:0})}}
+function next(){if(!run||!run.locked)return;run.pos++;saveRun();if(run.pos>=run.order.length)drawResult();else{drawQ();window.scrollTo({top:0})}}
 $('#qBox').addEventListener('click',e=>{const b=e.target.closest('.ao');if(b&&!b.disabled){answer(+b.dataset.a,b);return}if(e.target.closest('[data-next]'))next()});
 document.addEventListener('keydown',e=>{
-  if($('#take').hidden||!run)return;
-  if(/^[1-4]$/.test(e.key)&&!run.locked){const b=document.querySelector(`.ao[data-a="${+e.key-1}"]`);answer(+e.key-1,b)}
+  if($('#take').hidden||!run||e.target.closest&&e.target.closest('input,textarea'))return;
+  if(/^[1-4]$/.test(e.key)&&!run.locked){answer(+e.key-1,document.querySelector(`.ao[data-a="${+e.key-1}"]`))}
   else if(e.key==='Enter'&&run.locked&&!(e.target.closest&&e.target.closest('[data-next]'))){e.preventDefault();next()}
 });
-
-/* hearts burst */
 function burst(x,y,n){
   if(reduce)return;
   for(let i=0;i<n;i++){
     const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 20 20');s.setAttribute('class','burst');
-    s.innerHTML=`<path d="M10 18s-8-4.6-8-10.2A4.4 4.4 0 0 1 10 5.4a4.4 4.4 0 0 1 8 2.4C18 13.4 10 18 10 18z" fill="${['#ff4f9a','#ff86bd','#ffc2dc','#ff2f86'][i%4]}"/>`;
+    s.innerHTML=`<path d="${heartPath}" fill="${['#ff4f9a','#ff86bd','#ffc2dc','#ff2f86'][i%4]}"/>`;
     const a=Math.random()*Math.PI*2,d=50+Math.random()*90;
-    s.style.left=(x-9)+'px';s.style.top=(y-9)+'px';
-    s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d-30+'px');s.style.setProperty('--r',(Math.random()*120-60)+'deg');
+    s.style.left=(x-9)+'px';s.style.top=(y-9)+'px';s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d-30+'px');s.style.setProperty('--r',(Math.random()*120-60)+'deg');
     document.body.appendChild(s);setTimeout(()=>s.remove(),950);
   }
 }
-
-/* confetti */
 function confetti(){
   if(reduce)return;
   const cv=$('#confetti'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
-  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.scale(dpr,dpr);
+  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   const cols=['#ff4f9a','#ff86bd','#ffc2dc','#ff2f86','#ffffff','#ffd2e5'];
   const P=Array.from({length:170},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:Math.random()*2-1,vy:2+Math.random()*3.5,r:Math.random()*6,s:5+Math.random()*8,c:cols[Math.floor(Math.random()*cols.length)],h:Math.random()<.35,w:Math.random()*.2-.1}));
   const t0=performance.now();
-  (function f(t){
-    cx.clearRect(0,0,innerWidth,innerHeight);
+  (function f(t){cx.clearRect(0,0,innerWidth,innerHeight);
     P.forEach(p=>{p.x+=p.vx+Math.sin((t+p.y)/300)*.6;p.y+=p.vy;p.r+=p.w;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.strokeStyle='#ffd2e5';
       if(p.h){const s=p.s/10;cx.scale(s,s);cx.beginPath();cx.moveTo(0,6);cx.bezierCurveTo(-8,1,-8,-6,-3,-6);cx.bezierCurveTo(-1,-6,0,-4,0,-3);cx.bezierCurveTo(0,-4,1,-6,3,-6);cx.bezierCurveTo(8,-6,8,1,0,6);cx.fill()}
       else{cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);if(p.c==='#ffffff')cx.strokeRect(-p.s/2,-p.s/4,p.s,p.s/2)}cx.restore()});
-    if(t-t0<4200)requestAnimationFrame(f);else cx.clearRect(0,0,innerWidth,innerHeight);
-  })(t0);
+    if(t-t0<4200)requestAnimationFrame(f);else cx.clearRect(0,0,innerWidth,innerHeight)})(t0);
 }
-
-/* ================= result ================= */
 const TIERS=[[100,'Soulmates','You know literally everything. Are you the same person?'],[90,'Best friends forever','You two share one brain cell and it works perfectly.'],[75,'Super close besties','You really pay attention to each other.'],[60,'Good friends','A solid friendship with a few mysteries left.'],[40,'Friends','You know the basics. Time for a long hangout.'],[20,'Acquaintances','You know their name… and some vibes.'],[0,'Basically strangers','Did you two just meet? So much to learn!']];
-const heart=(f,d)=>`<svg viewBox="0 0 20 20" style="animation-delay:${d}ms"><path d="M10 18s-8-4.6-8-10.2A4.4 4.4 0 0 1 10 5.4a4.4 4.4 0 0 1 8 2.4C18 13.4 10 18 10 18z" fill="${f?'url(#lg)':'#ffe2ef'}" stroke="${f?'none':'#ffd2e5'}" stroke-width="1.5"/></svg>`;
+const tierOf=p=>TIERS.find(t=>p>=t[0]);
+const heart=(f,d)=>`<svg viewBox="0 0 20 20" style="animation-delay:${d}ms"><path d="${heartPath}" fill="${f?'url(#lg)':'#ffe2ef'}" stroke="${f?'none':'#ffd2e5'}" stroke-width="1.5"/></svg>`;
 function drawResult(){
-  const tot=run.order.length,pct=Math.round(run.score/tot*100);
-  const tier=TIERS.find(t=>pct>=t[0]),lvl=7-TIERS.indexOf(tier);
-  const r=54,C=2*Math.PI*r;
+  const tot=run.order.length,pct=Math.round(run.score/tot*100),tier=tierOf(pct),lvl=7-TIERS.indexOf(tier),r=54,C=2*Math.PI*r;
   const cs=CATS.map(()=>[0,0]);run.picks.forEach(p=>{cs[p.it.cat][1]++;if(p.ok)cs[p.it.cat][0]++});
-  $('#resBox').innerHTML=`
-   <div class="note" style="padding:clamp(22px,4vw,36px)"><div class="tape"></div>
+  pushLive({done:true,pct,tier:tier[1]});
+  $('#resBox').innerHTML=`<div class="note" style="padding:clamp(22px,4vw,36px)"><div class="tape"></div>
     <span class="kick"><i></i>${esc(run.fn)} took ${esc(quiz.name)}'s quiz</span>
     <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#ffe2ef" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="${r}" fill="none" stroke="url(#lg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/></svg><div><strong id="pctN">0%</strong><small>accuracy</small></div></div>
     <div class="hrow" aria-label="Bestie level ${lvl} of 7">${Array.from({length:7},(_,k)=>heart(k<lvl,300+k*110)).join('')}</div>
-    <h2 class="tier">${tier[1]}</h2>
-    <p class="hint" style="font-size:18px;margin:0">${tier[2]}</p>
+    <h2 class="tier">${tier[1]}</h2><p class="hint" style="font-size:18px;margin:0">${tier[2]}</p>
     <div class="rstats"><div><b>${run.score}</b><span>right</span></div><div><b>${tot-run.score}</b><span>wrong</span></div><div><b>${run.best}</b><span>best streak</span></div><div><b>${lvl}/7</b><span>bestie level</span></div></div>
     <h3 style="text-align:left;font-size:20px;margin-bottom:10px">By category</h3>
     <div class="cbars">${cs.map((v,k)=>v[1]?`<div class="cbar"><span>${CATS[k].n}</span><div class="t"><i data-w="${Math.round(v[0]/v[1]*100)}"></i></div><b>${v[0]}/${v[1]}</b></div>`:'').join('')}</div>
-    <div class="row" style="justify-content:center;margin-top:26px">
-      <button class="btn" id="copyRes">Copy my result</button>
-      <button class="btn ghost" id="again">Try again</button>
-      <button class="btn ghost" id="mine">Make my own quiz</button>
-    </div>
-    <details><summary>See every answer (${fmt(tot)})</summary>
-      <div class="chips" style="margin:8px 0"><button class="chip" data-rv="all" aria-pressed="true">All</button><button class="chip" data-rv="miss" aria-pressed="false">Only misses</button></div>
-      <div class="rv" id="rv"></div></details>
-   </div>`;
+    <div class="row" style="justify-content:center;margin-top:26px"><button class="btn" id="copyRes">Copy my result</button><button class="btn ghost" id="again">Play again</button><button class="btn ghost" id="mineBtn">Make my own set</button></div>
+    <details><summary>See every answer (${fmt(tot)})</summary><div class="chips" style="margin:8px 0"><button class="chip" data-rv="all" aria-pressed="true">All</button><button class="chip" data-rv="miss" aria-pressed="false">Only misses</button></div><div class="rv" id="rv"></div></details></div>`;
   const drawRv=m=>{$('#rv').innerHTML=run.picks.filter(p=>m==='all'||!p.ok).map(p=>`<div class="${p.ok?'':'x'}"><strong>${esc(p.it.q[0])}</strong><p>${p.ok?'You got it':'You said "'+esc(p.it.q[p.v+1])+'"'} · ${esc(quiz.name)}: ${esc(p.it.q[p.it.c+1])}</p></div>`).join('')||'<p class="hint">No misses. Perfect!</p>'};
   drawRv('all');
   $('#resBox').querySelectorAll('[data-rv]').forEach(b=>b.addEventListener('click',()=>{$('#resBox').querySelectorAll('[data-rv]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRv(b.dataset.rv)}));
-  show('result');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    $('#arc').style.strokeDashoffset=C*(1-pct/100);
-    document.querySelectorAll('.cbar i').forEach(i=>i.style.width=i.dataset.w+'%');
-    const el=$('#pctN'),t0=performance.now(),dur=reduce?0:1300;
-    (function c(t){const k=dur?Math.min(1,(t-t0)/dur):1;el.textContent=Math.round(pct*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(c)})(t0);
-  }));
+  view='result';document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='result');window.scrollTo({top:0});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#arc').style.strokeDashoffset=C*(1-pct/100);document.querySelectorAll('.cbar i').forEach(i=>i.style.width=i.dataset.w+'%');const el=$('#pctN'),t0=performance.now(),dur=reduce?0:1300;(function c(t){const k=dur?Math.min(1,(t-t0)/dur):1;el.textContent=Math.round(pct*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(c)})(t0)}));
   if(pct>=60)setTimeout(confetti,500);
-  $('#copyRes').addEventListener('click',async()=>{
-    const txt=`${run.fn} scored ${pct}% (${run.score}/${tot}) on "How well do you know ${quiz.name}?" Bestie level: ${tier[1]} (${lvl}/7)`;
-    try{await navigator.clipboard.writeText(txt);toast('Copied! Send it to '+quiz.name+'.')}catch(e){toast(txt)}
-  });
+  LS.del('bq-run-'+quiz.key);
+  $('#copyRes').addEventListener('click',()=>copyText(`${run.fn} scored ${pct}% (${run.score}/${tot}) on "${quiz.title||'How well do you know '+quiz.name+'?'}" Bestie level: ${tier[1]} (${lvl}/7)${quiz.id?' '+SITE+'?s='+quiz.id:''}`,'Result copied!'));
   $('#again').addEventListener('click',openIntro);
-  $('#mine').addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}openCreate()});
+  $('#mineBtn').addEventListener('click',newSet);
 }
 
-/* ================= home + routing ================= */
-$('#homeCats').innerHTML=CATS.map((c,k)=>`<span class="ctag">${icon(k,15)}${c.n}</span>`).join('');
-$('#goCreate').addEventListener('click',openCreate);
-$('#navMake').addEventListener('click',openCreate);
-$('#logo').addEventListener('click',()=>show('home'));
-const jump=()=>{show('home');setTimeout(()=>{$('#codeCard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});$('#codeIn').focus({preventScroll:true})},50)};
-$('#goCodeJump').addEventListener('click',jump);$('#navCode').addEventListener('click',jump);
-$('#goCode').addEventListener('click',async()=>{
-  $('#codeErr').textContent='';
-  try{quiz=await unpack($('#codeIn').value);openIntro()}catch(e){$('#codeErr').textContent="That code didn't work. Make sure you copied all of it."}
-});
-async function fromHash(){
-  const h=location.hash.slice(1);
-  if(!h||h===ignoreHash||!h.startsWith('fq'))return false;
-  try{quiz=await unpack(h);openIntro();return true}catch(e){return false}
+/* ================= chat ================= */
+let chat={sid:null,ch:null,me:'',other:'',msgs:[],unread:0};
+const QUICK=['Haha','No way!','Called it','Really?!','You know me so well','Nooo'];
+async function chatStart(sid,myName,otherName,title){
+  if(!online||!sid)return;
+  if(chat.sid===sid){$('#chatBtn').hidden=false;return}
+  chatStop();
+  chat={sid,ch:null,me:myName,other:otherName,msgs:[],unread:0};
+  $('#chatTitle').textContent=title;$('#chatSub').textContent='Live chat';$('#chatBtn').hidden=false;$('#chatBadge').textContent='';
+  $('#quick').innerHTML=QUICK.map(t=>`<button type="button">${esc(t)}</button>`).join('');
+  renderMsgs();
+  try{const rows=await q(sb.from('messages').select('id,sender,name,body,created_at').eq('session_id',sid).order('id').limit(200));if(chat.sid===sid){rows.forEach(addMsg)}}catch(e){}
+  chat.ch=sb.channel('msg-'+sid).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'session_id=eq.'+sid},p=>{if(chat.sid===sid){const fresh=!chat.msgs.some(m=>m.id===p.new.id);addMsg(p.new);if(fresh&&p.new.sender!==me?.id){if($('#chat').hidden){chat.unread++;$('#chatBadge').textContent=chat.unread;toast(`${p.new.name}: ${p.new.body}`,()=>openChat())}}}}).subscribe();
 }
-window.addEventListener('hashchange',fromHash);
-fromHash().then(ok=>{if(!ok)show('home')});
+function chatStop(){if(chat.ch&&sb)sb.removeChannel(chat.ch);chat={sid:null,ch:null,me:'',other:'',msgs:[],unread:0};$('#chatBtn').hidden=true;$('#chat').hidden=true}
+function addMsg(m){if(chat.msgs.some(x=>x.id===m.id))return;chat.msgs.push(m);chat.msgs.sort((a,b)=>a.id-b.id);renderMsgs()}
+function renderMsgs(){
+  const box=$('#msgs');
+  box.innerHTML=(chat.msgs.length?'':`<p class="msg sys">Say hi to ${esc(chat.other)}! Messages show up live.</p>`)+chat.msgs.map(m=>`<div class="msg ${m.sender===me?.id?'me':'them'}">${m.sender===me?.id?'':`<small>${esc(m.name)}</small>`}${esc(m.body)}</div>`).join('');
+  box.scrollTop=box.scrollHeight;
+}
+function openChat(){$('#chat').hidden=false;chat.unread=0;$('#chatBadge').textContent='';$('#chatIn').focus();renderMsgs()}
+$('#chatBtn').addEventListener('click',()=>{if($('#chat').hidden)openChat();else $('#chat').hidden=true});
+$('#chatClose').addEventListener('click',()=>{$('#chat').hidden=true});
+async function sendMsg(body){
+  body=body.trim().slice(0,500);if(!body||!chat.sid)return;
+  const tmp={id:1e15+Date.now(),sender:me.id,name:chat.me,body,created_at:new Date().toISOString()};
+  try{const r=await q(sb.from('messages').insert({session_id:chat.sid,name:chat.me.slice(0,30)||'Friend',body}).select('id,sender,name,body,created_at').single());addMsg(r)}
+  catch(e){addMsg({...tmp,body:'(not sent) '+body})}
+}
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#chatIn').value;$('#chatIn').value='';sendMsg(v)});
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sendMsg(b.textContent)});
+
+/* ================= live (set owner) ================= */
+const sessions=new Map();let liveCh=null,watchId=null;
+const isActive=s=>s&&!s.state?.done&&Date.now()-Date.parse(s.updated_at)<10*60e3&&s.player!==me?.id;
+function liveCounts(){const c={};sessions.forEach(s=>{if(isActive(s))c[s.set_id]=(c[s.set_id]||0)+1});return c}
+function updateLiveChip(){const n=[...sessions.values()].filter(isActive).length;$('#liveChip').hidden=!n;$('#liveN').textContent=n}
+async function startOwnerLive(){
+  if(!online||!me)return;
+  if(liveCh){sb.removeChannel(liveCh);liveCh=null}
+  sessions.clear();
+  try{const rows=await q(sb.from('sessions').select('id,set_id,set_owner,player,player_name,state,created_at,updated_at').eq('set_owner',me.id).order('updated_at',{ascending:false}).limit(50));rows.forEach(r=>sessions.set(r.id,r))}catch(e){console.warn(e)}
+  updateLiveChip();
+  liveCh=sb.channel('own-'+me.id).on('postgres_changes',{event:'*',schema:'public',table:'sessions',filter:'set_owner=eq.'+me.id},p=>{
+    if(p.eventType==='DELETE'){sessions.delete(p.old.id)}
+    else{const n=p.new,isNew=!sessions.has(n.id);sessions.set(n.id,n);
+      if(isNew&&n.player!==me.id){toast(`${n.player_name||'Someone'} just started your set! Tap to watch.`,()=>openWatch(n.id))}}
+    updateLiveChip();if(view==='live')renderLive();if(view==='mine')renderMine();if(view==='watch'&&watchId===(p.new?.id))renderWatch();
+  }).subscribe();
+}
+setInterval(updateLiveChip,30000);
+function setTitleOf(id){const s=mySets.find(x=>x.id===id);return s?.title||(cur&&cur.id===id?cur.title:'')||'your set'}
+async function openLive(){
+  show('live');history.replaceState(null,'',SITE+'?live');
+  if(online&&!mySets.length){try{mySets=await q(sb.from('sets').select(LIST_COLS).eq('owner',me.id))}catch(e){}}
+  renderLive();
+}
+function renderLive(){
+  const L=[...sessions.values()].filter(s=>s.player!==me?.id).sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
+  $('#liveList').innerHTML=L.length?L.map(s=>{const st=s.state||{},act=isActive(s);
+    const status=st.done?`Finished · ${st.pct}% · ${esc(st.tier||'')}`:act?`Answering question ${(st.pos||0)+1} of ${fmt(st.total||0)} · ${st.score||0} right`:`Stopped at question ${(st.pos||0)+1}`;
+    return `<div class="lrow" data-sid="${esc(s.id)}"><div class="avx ${act?'':'off'}">${esc((s.player_name||'?').charAt(0).toUpperCase())}</div><div><h3>${esc(s.player_name||'Someone')} ${act?'<span class="badge2 live"><span class="dot"></span>Live</span>':''}</h3><p>${esc(setTitleOf(s.set_id))} · ${status} · ${ago(s.updated_at)}</p></div><button class="btn sm${act?'':' ghost'}" data-watch>${act?'Watch &amp; chat':'View'}</button></div>`}).join('')
+  :'<div class="empty">Nobody has played your sets yet. Share a link and they\'ll show up here live.</div>';
+}
+$('#liveList').addEventListener('click',e=>{const r=e.target.closest('[data-sid]');if(r)openWatch(r.dataset.sid)});
+$('#liveChip').addEventListener('click',openLive);
+function openWatch(id){
+  const s=sessions.get(id);if(!s){openLive();return}
+  watchId=id;show('watch');renderWatch();
+  const myName=LS.get('bq-name')||ghName()||'Set owner';
+  chatStart(id,myName,s.player_name||'your friend','Chat with '+(s.player_name||'your friend'));
+}
+function renderWatch(){
+  const s=sessions.get(watchId);if(!s)return;const st=s.state||{},act=isActive(s);
+  const c=st.cur;
+  let qhtml='';
+  if(st.done)qhtml=`<div class="qcard" style="text-align:center"><div class="tape"></div><h2 class="tier" style="margin-top:6px">${esc(st.tier||'Finished')}</h2><p class="hint" style="font-size:18px">${esc(s.player_name)} finished with <b>${st.pct}%</b> (${st.score}/${st.total}).</p></div>`;
+  else if(c&&Array.isArray(c.q))qhtml=`<div class="qcard"><div class="tape"></div><span class="ctag">${icon(c.cat||0,15)}${CATS[c.cat||0].n}</span><h2 class="big">${esc(c.q[0])}</h2><div class="aopts">${[1,2,3,4].map(k=>{const v=k-1,isC=c.c===v,isP=c.pick===v;const cls=c.pick==null?'':isC?'right':isP?'wrong':'dim';return `<div class="ao ${cls}"><span class="k">${k}</span><span>${esc(c.q[k])}</span>${c.pick!=null&&isP?`<span class="tag">${esc(s.player_name)}'s pick</span>`:''}${c.pick!=null&&isC&&!isP?'<span class="tag">Your answer</span>':''}</div>`}).join('')}</div><p class="fb">${c.pick==null?`<span class="spin2"></span> ${esc(s.player_name)} is thinking…`:c.pick===c.c?`${esc(s.player_name)} got it right!`:`${esc(s.player_name)} got this one wrong.`}</p></div>`;
+  else qhtml=`<div class="waiting"><span class="spin2" style="display:inline-block"></span><br>Waiting for ${esc(s.player_name)} to start…</div>`;
+  const hist=(st.hist||[]).slice().reverse();
+  $('#watchBox').innerHTML=`<button class="lnk" id="backLive">← All live players</button>
+    <span class="kick" style="margin-top:8px"><i></i>${act?'Watching live':'Not playing right now'}</span>
+    <h2>${esc(s.player_name)} is playing ${esc(st.title||setTitleOf(s.set_id))}</h2>
+    <div class="wstats"><div><b>${st.total?Math.min((st.pos||0)+1,st.total):0}/${fmt(st.total||0)}</b><span>question</span></div><div><b>${st.score||0}</b><span>right</span></div><div><b>${st.streak||0}</b><span>streak</span></div><div><b>${st.total&&(st.pos||st.done)?Math.round((st.score||0)/Math.max(1,(st.hist||[]).length||st.pos||1)*100):0}%</b><span>so far</span></div></div>
+    <div class="meter"><i style="width:${st.total?(st.done?100:(st.pos||0)/st.total*100):0}%"></i></div>
+    ${qhtml}
+    ${hist.length?`<h3 style="font-size:20px;margin:26px 0 4px">Their answers</h3><div class="hist">${hist.map(h=>`<div class="${h[3]?'':'x'}"><strong>${esc(h[0])}</strong><p>${h[3]?'Got it':'Said "'+esc(h[1])+'"'} · You: ${esc(h[2])}</p></div>`).join('')}</div>`:''}
+    <div class="row" style="justify-content:center;margin-top:20px"><button class="btn" id="openChatBtn">Chat with ${esc(s.player_name)}</button></div>`;
+}
+$('#watchBox').addEventListener('click',e=>{if(e.target.closest('#backLive'))openLive();if(e.target.closest('#openChatBtn'))openChat()});
+
+/* ================= routing ================= */
+function goHome(){history.replaceState(null,'',SITE);show('home');loadExplore()}
+$('#logo').addEventListener('click',goHome);
+$('#navExplore').addEventListener('click',()=>{goHome();setTimeout(()=>$('#exploreSec').scrollIntoView({behavior:reduce?'auto':'smooth'}),60)});
+$('#goExplore').addEventListener('click',()=>$('#exploreSec').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+$('#navMine').addEventListener('click',openMine);
+$('#navNew').addEventListener('click',newSet);$('#goCreate').addEventListener('click',newSet);$('#mineNew').addEventListener('click',newSet);
+$('#goCode').addEventListener('click',async()=>{$('#codeErr').textContent='';try{quiz=await unpack($('#codeIn').value);openIntro()}catch(e){$('#codeErr').textContent="That code didn't work. Make sure you copied all of it."}});
+async function route(){
+  const p=new URLSearchParams(location.search),h=location.hash.slice(1);
+  if(h.startsWith('fq')){try{quiz=await unpack(h);openIntro();return}catch(e){}}
+  if(p.get('s'))return openPlay(p.get('s'));
+  if(p.get('edit'))return openEditor(p.get('edit'));
+  if(p.has('mine'))return openMine();
+  if(p.has('live'))return openLive();
+  const back=LS.get('bq-return');
+  if(back){LS.del('bq-return');if(back.v==='create'&&back.id)return openEditor(back.id);if(back.v==='mine')return openMine()}
+  show('home');loadExplore();
+}
+addEventListener('popstate',route);
+(async()=>{await initAuth();route()})();
+
 }
 </script>
 </body>

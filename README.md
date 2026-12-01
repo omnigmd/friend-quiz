@@ -1,5 +1,7 @@
-# How Well Do You Know Your Friend?
+# Bestie Quiz — How Well Do You Know Your Friend?
 
-A 1,000-question friendship quiz. Pick your answers, send the quiz code to a friend, and see how close you are.
+Make a set from 1,000 questions, publish it (public or link only), and watch live with chat while friends play.
 
-Single-file site: open `index.html` or host it with GitHub Pages.
+- Site: https://omnigmd.github.io/friend-quiz/
+- Single-file front end (`index.html`), hosted on GitHub Pages
+- Backend: Supabase (Postgres + Realtime + Auth: guest accounts and GitHub sign-in). Schema in `supabase/schema.sql`
